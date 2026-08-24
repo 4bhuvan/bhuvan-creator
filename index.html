@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bhuvan PR | Creator</title>
+
+<meta name="description"
+content="Bhuvan PR — Creator focused on AI, technology, career, content creation and original music.">
+
+<meta name="author" content="Bhuvan PR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+rel="stylesheet">
+
+
+<style>
+
+/* =====================================================
+   ROOT
+===================================================== */
+
+:root {
+
+    --bg: #070707;
+    --surface: #101010;
+    --surface-2: #151515;
+
+    --text: #f7f7f7;
+    --muted: #969696;
+
+    --line: #242424;
+
+    --radius: 18px;
+
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-family: "DM Sans", sans-serif;
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+.container {
+
+    width: min(1150px, 90%);
+
+    margin: auto;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+nav {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 1000;
+
+    background: rgba(7,7,7,.78);
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid rgba(255,255,255,.06);
+
+}
+
+
+.nav-inner {
+
+    width: min(1150px, 90%);
+
+    height: 72px;
+
+    margin: auto;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.logo {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    letter-spacing: -1px;
+
+}
+
+
+.logo span {
+    color: #777;
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    gap: 28px;
+
+    list-style: none;
+
+}
+
+
+.nav-links a {
+
+    color: #999;
+
+    font-size: 13px;
+
+    transition: .25s;
+
+}
+
+
+.nav-links a:hover {
+    color: white;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding-top: 70px;
+
+}
+
+
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 600px;
+    height: 600px;
+
+    right: -220px;
+    top: 100px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: .035;
+
+    filter: blur(130px);
+
+}
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+.creator-label {
+
+    display: inline-block;
+
+    padding: 7px 13px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 30px;
+
+    color: #aaa;
+
+    font-size: 11px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.hero h1 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(65px, 10vw, 125px);
+
+    line-height: .88;
+
+    letter-spacing: -6px;
+
+    max-width: 950px;
+
+}
+
+
+.hero h1 span {
+    color: #777;
+}
+
+
+.hero-subtitle {
+
+    margin-top: 30px;
+
+    font-size: 20px;
+
+    color: #ccc;
+
+    max-width: 650px;
+
+}
+
+
+.hero-description {
+
+    margin-top: 14px;
+
+    color: var(--muted);
+
+    max-width: 650px;
+
+    font-size: 15px;
+
+}
+
+
+.hero-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 32px;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 12px 19px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: .25s;
+
+}
+
+
+.btn:hover {
+
+    transform: translateY(-3px);
+
+    border-color: #555;
+
+}
+
+
+.btn-primary {
+
+    background: white;
+
+    color: black;
+
+    border-color: white;
+
+}
+
+
+/* =====================================================
+   MARQUEE
+===================================================== */
+
+.marquee {
+
+    overflow: hidden;
+
+    border-top: 1px solid var(--line);
+
+    border-bottom: 1px solid var(--line);
+
+    padding: 18px 0;
+
+    white-space: nowrap;
+
+}
+
+
+.marquee-track {
+
+    display: inline-block;
+
+    animation: marquee 22s linear infinite;
+
+}
+
+
+.marquee span {
+
+    margin-right: 55px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 12px;
+
+    color: #777;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+}
+
+
+@keyframes marquee {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+section {
+
+    padding: 110px 0;
+
+    border-bottom: 1px solid var(--line);
+
+}
+
+
+.section-label {
+
+    font-size: 10px;
+
+    color: #777;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+
+}
+
+
+.section-title {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(42px, 6vw, 68px);
+
+    letter-spacing: -3px;
+
+    margin-bottom: 45px;
+
+}
+
+
+/* =====================================================
+   ABOUT
+===================================================== */
+
+.about {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1.3fr;
+
+    gap: 80px;
+
+}
+
+
+.about-heading {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 30px;
+
+    line-height: 1.15;
+
+}
+
+
+.about-text {
+
+    color: var(--muted);
+
+    font-size: 15px;
+
+}
+
+
+.about-text p {
+    margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   CONTENT CATEGORIES
+===================================================== */
+
+.categories {
+
+    display: grid;
+
+    grid-template-columns: repeat(2,1fr);
+
+    gap: 16px;
+
+}
+
+
+.category {
+
+    min-height: 270px;
+
+    padding: 30px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    border-radius: var(--radius);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    transition: .3s;
+
+}
+
+
+.category:hover {
+
+    transform: translateY(-6px);
+
+    background: var(--surface-2);
+
+    border-color: #444;
+
+}
+
+
+.category-number {
+
+    color: #555;
+
+    font-size: 11px;
+
+}
+
+
+.category h3 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 29px;
+
+    letter-spacing: -1px;
+
+}
+
+
+.category p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-top: 10px;
+
+}
+
+
+.category-link {
+
+    color: #aaa;
+
+    font-size: 11px;
+
+    margin-top: 25px;
+
+}
+
+
+/* =====================================================
+   FEATURED CONTENT
+===================================================== */
+
+.featured {
+
+    display: grid;
+
+    grid-template-columns: 1.2fr 1fr;
+
+    gap: 16px;
+
+}
+
+
+.featured-card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    border-radius: var(--radius);
+
+    padding: 35px;
+
+    min-height: 330px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+}
+
+
+.featured-card.large {
+
+    background:
+
+    linear-gradient(
+        130deg,
+        rgba(255,255,255,.06),
+        transparent 55%
+    ),
+
+    var(--surface);
+
+}
+
+
+.featured-label {
+
+    font-size: 10px;
+
+    color: #777;
+
+    letter-spacing: 2px;
+
+}
+
+
+.featured-card h3 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 35px;
+
+    letter-spacing: -1.5px;
+
+}
+
+
+.featured-card p {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+.music-card {
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    border-radius: 20px;
+
+    padding: 45px;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.music-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -100px;
+    top: -100px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: .04;
+
+    filter: blur(70px);
+
+}
+
+
+.music-small {
+
+    color: #777;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.music-card h3 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(55px,8vw,90px);
+
+    letter-spacing: -5px;
+
+    margin-top: 15px;
+
+}
+
+
+.music-card p {
+
+    color: var(--muted);
+
+    max-width: 650px;
+
+    margin-top: 15px;
+
+}
+
+
+/* =====================================================
+   SOCIALS
+===================================================== */
+
+.social-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 12px;
+
+}
+
+
+.social {
+
+    padding: 25px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    border-radius: 13px;
+
+    transition: .25s;
+
+}
+
+
+.social:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #555;
+
+}
+
+
+.social strong {
+
+    display: block;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 18px;
+
+}
+
+
+.social span {
+
+    color: #777;
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact {
+
+    text-align: center;
+
+    padding: 140px 0;
+
+}
+
+
+.contact .section-title {
+    margin-bottom: 15px;
+}
+
+
+.contact p {
+
+    max-width: 600px;
+
+    margin: auto;
+
+    color: var(--muted);
+
+}
+
+
+.contact-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 30px;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+    padding: 30px 0;
+
+    text-align: center;
+
+    color: #555;
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+.fade {
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    animation: fadeUp .8s ease forwards;
+
+}
+
+
+.delay-1 {
+    animation-delay: .15s;
+}
+
+
+.delay-2 {
+    animation-delay: .3s;
+}
+
+
+.delay-3 {
+    animation-delay: .45s;
+}
+
+
+@keyframes fadeUp {
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:800px) {
+
+    .nav-links {
+        display: none;
+    }
+
+
+    .hero {
+        min-height: 90vh;
+    }
+
+
+    .hero h1 {
+
+        font-size: 58px;
+
+        letter-spacing: -3px;
+
+    }
+
+
+    .about {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+    }
+
+
+    .categories {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .featured {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .social-grid {
+
+        grid-template-columns: repeat(2,1fr);
+
+    }
+
+}
+
+
+@media(max-width:520px) {
+
+    .container {
+        width: 88%;
+    }
+
+
+    section {
+        padding: 80px 0;
+    }
+
+
+    .hero h1 {
+
+        font-size: 47px;
+
+        letter-spacing: -2px;
+
+    }
+
+
+    .hero-subtitle {
+        font-size: 17px;
+    }
+
+
+    .section-title {
+
+        font-size: 42px;
+
+    }
+
+
+    .category {
+
+        min-height: 240px;
+
+    }
+
+
+    .featured-card {
+
+        min-height: 280px;
+
+        padding: 25px;
+
+    }
+
+
+    .music-card {
+
+        padding: 30px;
+
+    }
+
+
+    .music-card h3 {
+
+        font-size: 58px;
+
+        letter-spacing: -3px;
+
+    }
+
+
+    .social-grid {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav>
+
+<div class="nav-inner">
+
+
+<a href="#home" class="logo">
+
+Bhuvan<span> / Creator</span>
+
+</a>
+
+
+<ul class="nav-links">
+
+<li>
+<a href="#about">About</a>
+</li>
+
+<li>
+<a href="#content">Content</a>
+</li>
+
+<li>
+<a href="#music">Music</a>
+</li>
+
+<li>
+<a href="#socials">Socials</a>
+</li>
+
+<li>
+<a href="#contact">Contact</a>
+</li>
+
+</ul>
+
+
+</div>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<header class="hero" id="home">
+
+<div class="container hero-content">
+
+
+<div class="creator-label fade">
+
+CREATOR · TECHNOLOGY · MUSIC
+
+</div>
+
+
+<h1 class="fade delay-1">
+
+BUILT.<br>
+
+CREATED.<br>
+
+<span>SHARED.</span>
+
+</h1>
+
+
+<p class="hero-subtitle fade delay-2">
+
+Tech, AI, Stories & Everything I'm Curious About.
+
+</p>
+
+
+<p class="hero-description fade delay-2">
+
+I create content around technology, artificial intelligence,
+career growth, content creation and original music.
+
+</p>
+
+
+<div class="hero-buttons fade delay-3">
+
+
+<a
+href="#content"
+class="btn btn-primary">
+
+Explore Content
+
+</a>
+
+
+<a
+href="#contact"
+class="btn">
+
+Let's Collaborate
+
+</a>
+
+
+<a
+href="https://youtube.com/@lifeofbhuvan"
+target="_blank"
+rel="noopener noreferrer"
+class="btn">
+
+YouTube ↗
+
+</a>
+
+
+<a
+href="https://www.instagram.com/bhuvvnn"
+target="_blank"
+rel="noopener noreferrer"
+class="btn">
+
+Instagram ↗
+
+</a>
+
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- =====================================================
+     MARQUEE
+===================================================== -->
+
+<div class="marquee">
+
+<div class="marquee-track">
+
+<span>AI</span>
+
+<span>TECHNOLOGY</span>
+
+<span>CAREER</span>
+
+<span>CONTENT CREATION</span>
+
+<span>MUSIC</span>
+
+<span>STORYTELLING</span>
+
+<span>AI</span>
+
+<span>TECHNOLOGY</span>
+
+<span>CAREER</span>
+
+<span>CONTENT CREATION</span>
+
+<span>MUSIC</span>
+
+<span>STORYTELLING</span>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about">
+
+<div class="container">
+
+
+<div class="section-label">
+
+01 / ABOUT
+
+</div>
+
+
+<h2 class="section-title">
+
+Beyond the screen.
+
+</h2>
+
+
+<div class="about">
+
+
+<div class="about-heading">
+
+Creating things that
+people can learn from,
+enjoy and remember.
+
+</div>
+
+
+<div class="about-text">
+
+<p>
+
+I'm Bhuvan PR — an engineer, learner and creator
+who enjoys exploring technology and turning ideas
+into content.
+
+</p>
+
+
+<p>
+
+My content interests include AI tools, technology,
+career development, placement preparation,
+content creation and storytelling.
+
+</p>
+
+
+<p>
+
+I also create original music and experiment with
+different creative formats for YouTube, Instagram
+and other digital platforms.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTENT CATEGORIES
+===================================================== -->
+
+<section id="content">
+
+<div class="container">
+
+
+<div class="section-label">
+
+02 / CONTENT
+
+</div>
+
+
+<h2 class="section-title">
+
+What I create.
+
+</h2>
+
+
+<div class="categories">
+
+
+<!-- AI -->
+
+<div class="category">
+
+<div class="category-number">
+
+01 / AI + TECH
+
+</div>
+
+
+<div>
+
+<h3>
+
+AI & Technology
+
+</h3>
+
+
+<p>
+
+AI tools, AI video creation,
+technology experiments,
+tutorials and useful tech discoveries.
+
+</p>
+
+</div>
+
+
+<div class="category-link">
+
+EXPLORE →
+
+</div>
+
+</div>
+
+
+<!-- CAREER -->
+
+<div class="category">
+
+<div class="category-number">
+
+02 / CAREER
+
+</div>
+
+
+<div>
+
+<h3>
+
+Career & Jobs
+
+</h3>
+
+
+<p>
+
+Job hunting, interview preparation,
+resume tips, placement preparation
+and career lessons.
+
+</p>
+
+</div>
+
+
+<div class="category-link">
+
+EXPLORE →
+
+</div>
+
+</div>
+
+
+<!-- CONTENT -->
+
+<div class="category">
+
+<div class="category-number">
+
+03 / CREATIVE
+
+</div>
+
+
+<div>
+
+<h3>
+
+Content Creation
+
+</h3>
+
+
+<p>
+
+Reels, YouTube videos, editing,
+storytelling and experiments in
+digital content.
+
+</p>
+
+</div>
+
+
+<div class="category-link">
+
+EXPLORE →
+
+</div>
+
+</div>
+
+
+<!-- MUSIC -->
+
+<div class="category">
+
+<div class="category-number">
+
+04 / MUSIC
+
+</div>
+
+
+<div>
+
+<h3>
+
+Original Music
+
+</h3>
+
+
+<p>
+
+Original songs, music projects,
+visual concepts and behind-the-scenes
+creative work.
+
+</p>
+
+</div>
+
+
+<div class="category-link">
+
+EXPLORE →
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FEATURED CONTENT
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+
+<div class="section-label">
+
+03 / FEATURED
+
+</div>
+
+
+<h2 class="section-title">
+
+Things I'm building.
+
+</h2>
+
+
+<div class="featured">
+
+
+<div class="featured-card large">
+
+
+<div class="featured-label">
+
+CREATOR PROJECT
+
+</div>
+
+
+<div>
+
+<h3>
+
+AI Content Experiments
+
+</h3>
+
+
+<p>
+
+Exploring AI tools for video generation,
+storytelling, visuals and social media content.
+
+</p>
+
+</div>
+
+
+<a
+href="#contact"
+class="btn">
+
+Collaborate ↗
+
+</a>
+
+</div>
+
+
+<div class="featured-card">
+
+
+<div class="featured-label">
+
+CAREER CONTENT
+
+</div>
+
+
+<div>
+
+<h3>
+
+Placement Preparation
+
+</h3>
+
+
+<p>
+
+Sharing useful resources, preparation
+ideas and lessons from the job search journey.
+
+</p>
+
+</div>
+
+
+<a
+href="#contact"
+class="btn">
+
+Work With Me ↗
+
+</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     MUSIC
+===================================================== -->
+
+<section id="music">
+
+<div class="container">
+
+
+<div class="section-label">
+
+04 / MUSIC
+
+</div>
+
+
+<h2 class="section-title">
+
+A different side of me.
+
+</h2>
+
+
+<div class="music-card">
+
+
+<div class="music-small">
+
+ORIGINAL MUSIC / 01
+
+</div>
+
+
+<h3>
+
+NILAVE
+
+</h3>
+
+
+<p>
+
+An original Tamil song created as part of my
+music journey — combining storytelling,
+emotion and visual imagination.
+
+</p>
+
+
+<div style="margin-top:25px;">
+
+
+<a
+href="https://www.youtube.com/"
+target="_blank"
+rel="noopener noreferrer"
+class="btn btn-primary">
+
+Listen / Watch ↗
+
+</a>
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     SOCIAL MEDIA
+===================================================== -->
+
+<section id="socials">
+
+<div class="container">
+
+
+<div class="section-label">
+
+05 / SOCIALS
+
+</div>
+
+
+<h2 class="section-title">
+
+Find me online.
+
+</h2>
+
+
+<div class="social-grid">
+
+
+<!-- YOUTUBE -->
+
+<a
+href="https://youtube.com/@lifeofbhuvan"
+target="_blank"
+rel="noopener noreferrer"
+class="social">
+
+<strong>YouTube</strong>
+
+<span>@lifeofbhuvan ↗</span>
+
+</a>
+
+
+<!-- INSTAGRAM -->
+
+<a
+href="https://www.instagram.com/bhuvvnn"
+target="_blank"
+rel="noopener noreferrer"
+class="social">
+
+<strong>Instagram</strong>
+
+<span>@bhuvvnn ↗</span>
+
+</a>
+
+
+<!-- GITHUB -->
+
+<a
+href="https://github.com/4bhuvan"
+target="_blank"
+rel="noopener noreferrer"
+class="social">
+
+<strong>GitHub</strong>
+
+<span>@4bhuvan ↗</span>
+
+</a>
+
+
+<!-- LINKEDIN -->
+
+<a
+href="https://www.linkedin.com/in/bhuvanpr/"
+target="_blank"
+rel="noopener noreferrer"
+class="social">
+
+<strong>LinkedIn</strong>
+
+<span>Professional Profile ↗</span>
+
+</a>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section id="contact" class="contact">
+
+<div class="container">
+
+
+<div class="section-label">
+
+06 / COLLABORATE
+
+</div>
+
+
+<h2 class="section-title">
+
+Let's create something.
+
+</h2>
+
+
+<p>
+
+Interested in collaborations, AI content,
+technology projects, creative work or music?
+
+Let's connect.
+
+</p>
+
+
+<div class="contact-buttons">
+
+
+<a
+href="mailto:bhuvanrajavel@gmail.com"
+class="btn btn-primary">
+
+Email Me
+
+</a>
+
+
+<a
+href="https://www.instagram.com/bhuvvnn"
+target="_blank"
+rel="noopener noreferrer"
+class="btn">
+
+Instagram ↗
+
+</a>
+
+
+<a
+href="https://youtube.com/@lifeofbhuvan"
+target="_blank"
+rel="noopener noreferrer"
+class="btn">
+
+YouTube ↗
+
+</a>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+<div class="container">
+
+© 2026 Bhuvan PR · Creator Portfolio
+
+</div>
+
+</footer>
+
+
+</body>
+
+</html>
