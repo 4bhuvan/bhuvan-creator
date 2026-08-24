@@ -10,45 +10,46 @@
 <title>Bhuvan PR | Creator</title>
 
 <meta name="description"
-content="Bhuvan PR — Creator focused on AI, technology, career, content creation and original music.">
+content="Bhuvan PR — Creator focused on AI, technology, career, photography, videography, content creation and original music.">
 
 <meta name="author" content="Bhuvan PR">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="preconnect"
-href="https://fonts.gstatic.com"
-crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
 rel="stylesheet">
-
 
 <style>
 
-/* =====================================================
+/* =========================================================
    ROOT
-===================================================== */
+========================================================= */
 
 :root {
 
-    --bg: #070707;
-    --surface: #101010;
-    --surface-2: #151515;
+    --bg: #050608;
+    --bg2: #090b10;
+    --card: #0d1016;
+    --card2: #11151d;
 
-    --text: #f7f7f7;
-    --muted: #969696;
+    --text: #f5f7fa;
+    --muted: #929baa;
+    --soft: #c7cdd6;
 
-    --line: #242424;
+    --line: rgba(255,255,255,.09);
 
-    --radius: 18px;
+    --accent: #69e8ff;
+    --accent2: #a78bfa;
+
+    --radius: 20px;
 
 }
 
 
-/* =====================================================
+/* =========================================================
    RESET
-===================================================== */
+========================================================= */
 
 * {
     margin: 0;
@@ -56,45 +57,87 @@ rel="stylesheet">
     box-sizing: border-box;
 }
 
-
 html {
     scroll-behavior: smooth;
 }
 
-
 body {
 
-    background: var(--bg);
+    background:
+        radial-gradient(
+            circle at 80% 10%,
+            rgba(105,232,255,.06),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 10% 60%,
+            rgba(167,139,250,.04),
+            transparent 30%
+        ),
+        var(--bg);
 
     color: var(--text);
 
-    font-family: "DM Sans", sans-serif;
+    font-family: "Manrope", sans-serif;
 
-    line-height: 1.6;
+    line-height: 1.7;
 
     overflow-x: hidden;
 
 }
 
+body::selection {
+    background: var(--accent);
+    color: #000;
+}
 
 a {
     color: inherit;
     text-decoration: none;
 }
 
+button {
+    font: inherit;
+}
 
 .container {
-
-    width: min(1150px, 90%);
-
+    width: min(1180px, 90%);
     margin: auto;
+}
+
+
+/* =========================================================
+   CUSTOM CURSOR GLOW
+========================================================= */
+
+.cursor-glow {
+
+    position: fixed;
+
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(105,232,255,.08),
+            transparent 65%
+        );
+
+    pointer-events: none;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 0;
 
 }
 
 
-/* =====================================================
+/* =========================================================
    NAVIGATION
-===================================================== */
+========================================================= */
 
 nav {
 
@@ -106,7 +149,7 @@ nav {
 
     z-index: 1000;
 
-    background: rgba(7,7,7,.78);
+    background: rgba(5,6,8,.72);
 
     backdrop-filter: blur(20px);
 
@@ -119,7 +162,7 @@ nav {
 
 .nav-inner {
 
-    width: min(1150px, 90%);
+    width: min(1180px, 90%);
 
     height: 72px;
 
@@ -127,28 +170,30 @@ nav {
 
     display: flex;
 
-    justify-content: space-between;
-
     align-items: center;
+
+    justify-content: space-between;
 
 }
 
 
 .logo {
 
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Sora", sans-serif;
 
-    font-size: 23px;
+    font-size: 22px;
 
     font-weight: 700;
 
-    letter-spacing: -1px;
+    letter-spacing: -.06em;
 
 }
 
 
 .logo span {
-    color: #777;
+
+    color: var(--accent);
+
 }
 
 
@@ -156,7 +201,7 @@ nav {
 
     display: flex;
 
-    gap: 28px;
+    gap: 25px;
 
     list-style: none;
 
@@ -165,23 +210,25 @@ nav {
 
 .nav-links a {
 
-    color: #999;
+    font-size: 12px;
 
-    font-size: 13px;
+    color: var(--muted);
 
-    transition: .25s;
+    transition: .3s;
 
 }
 
 
 .nav-links a:hover {
-    color: white;
+
+    color: var(--accent);
+
 }
 
 
-/* =====================================================
+/* =========================================================
    HERO
-===================================================== */
+========================================================= */
 
 .hero {
 
@@ -195,30 +242,63 @@ nav {
 
     overflow: hidden;
 
-    padding-top: 70px;
+    padding-top: 80px;
 
 }
 
 
-.hero::before {
-
-    content: "";
+.hero-orb {
 
     position: absolute;
 
-    width: 600px;
-    height: 600px;
-
-    right: -220px;
-    top: 100px;
-
     border-radius: 50%;
 
-    background: white;
+    filter: blur(80px);
 
-    opacity: .035;
+    pointer-events: none;
 
-    filter: blur(130px);
+    animation: floatOrb 8s ease-in-out infinite;
+
+}
+
+
+.orb-one {
+
+    width: 350px;
+    height: 350px;
+
+    background: rgba(105,232,255,.08);
+
+    right: -100px;
+    top: 150px;
+
+}
+
+
+.orb-two {
+
+    width: 280px;
+    height: 280px;
+
+    background: rgba(167,139,250,.06);
+
+    left: -100px;
+    bottom: 50px;
+
+    animation-delay: -3s;
+
+}
+
+
+@keyframes floatOrb {
+
+    0%,100% {
+        transform: translate(0,0) scale(1);
+    }
+
+    50% {
+        transform: translate(20px,-25px) scale(1.08);
+    }
 
 }
 
@@ -227,14 +307,18 @@ nav {
 
     position: relative;
 
-    z-index: 1;
+    z-index: 2;
 
 }
 
 
 .creator-label {
 
-    display: inline-block;
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
 
     padding: 7px 13px;
 
@@ -242,57 +326,121 @@ nav {
 
     border-radius: 30px;
 
-    color: #aaa;
+    color: #aeb6c2;
 
-    font-size: 11px;
+    font-family: "IBM Plex Mono", monospace;
 
-    margin-bottom: 25px;
+    font-size: 10px;
+
+    letter-spacing: .04em;
+
+    margin-bottom: 28px;
+
+    animation: pulseBorder 3s ease-in-out infinite;
+
+}
+
+
+.creator-label::before {
+
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    box-shadow: 0 0 15px var(--accent);
+
+}
+
+
+@keyframes pulseBorder {
+
+    0%,100% {
+        box-shadow: 0 0 0 rgba(105,232,255,0);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(105,232,255,.08);
+    }
 
 }
 
 
 .hero h1 {
 
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Sora", sans-serif;
 
-    font-size: clamp(65px, 10vw, 125px);
+    font-size: clamp(60px, 10vw, 125px);
+
+    font-weight: 800;
 
     line-height: .88;
 
-    letter-spacing: -6px;
+    letter-spacing: -.075em;
 
-    max-width: 950px;
+    max-width: 1050px;
 
 }
 
 
-.hero h1 span {
-    color: #777;
+.hero h1 .gradient {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--accent),
+            #fff,
+            var(--accent2)
+        );
+
+    background-size: 200% auto;
+
+    color: transparent;
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    animation: gradientMove 5s linear infinite;
+
+}
+
+
+@keyframes gradientMove {
+
+    to {
+        background-position: 200% center;
+    }
+
 }
 
 
 .hero-subtitle {
 
-    margin-top: 30px;
+    margin-top: 32px;
+
+    color: #d9dee6;
 
     font-size: 20px;
 
-    color: #ccc;
-
-    max-width: 650px;
+    max-width: 700px;
 
 }
 
 
 .hero-description {
 
-    margin-top: 14px;
+    margin-top: 12px;
 
     color: var(--muted);
 
-    max-width: 650px;
+    font-size: 14px;
 
-    font-size: 15px;
+    max-width: 680px;
 
 }
 
@@ -310,9 +458,9 @@ nav {
 }
 
 
-/* =====================================================
+/* =========================================================
    BUTTONS
-===================================================== */
+========================================================= */
 
 .btn {
 
@@ -322,44 +470,60 @@ nav {
 
     justify-content: center;
 
+    gap: 7px;
+
     padding: 12px 19px;
 
     border: 1px solid var(--line);
 
-    border-radius: 9px;
+    border-radius: 10px;
 
     font-size: 12px;
 
-    font-weight: 600;
+    font-weight: 700;
 
-    transition: .25s;
+    transition:
+        transform .3s,
+        border-color .3s,
+        background .3s,
+        box-shadow .3s;
 
 }
 
 
 .btn:hover {
 
-    transform: translateY(-3px);
+    transform: translateY(-4px);
 
-    border-color: #555;
+    border-color: rgba(105,232,255,.5);
+
+    box-shadow: 0 12px 35px rgba(0,0,0,.3);
 
 }
 
 
 .btn-primary {
 
-    background: white;
+    background: var(--accent);
 
-    color: black;
+    color: #031015;
 
-    border-color: white;
+    border-color: var(--accent);
 
 }
 
 
-/* =====================================================
+.btn-primary:hover {
+
+    box-shadow:
+        0 10px 35px rgba(105,232,255,.18);
+
+}
+
+
+/* =========================================================
    MARQUEE
-===================================================== */
+========================================================= */
 
 .marquee {
 
@@ -373,14 +537,16 @@ nav {
 
     white-space: nowrap;
 
+    background: rgba(255,255,255,.015);
+
 }
 
 
 .marquee-track {
 
-    display: inline-block;
+    display: inline-flex;
 
-    animation: marquee 22s linear infinite;
+    animation: marquee 28s linear infinite;
 
 }
 
@@ -389,15 +555,13 @@ nav {
 
     margin-right: 55px;
 
-    font-family: "Space Grotesk", sans-serif;
+    color: #69727f;
 
-    font-size: 12px;
+    font-family: "IBM Plex Mono", monospace;
 
-    color: #777;
+    font-size: 10px;
 
-    text-transform: uppercase;
-
-    letter-spacing: 2px;
+    letter-spacing: .16em;
 
 }
 
@@ -415,13 +579,13 @@ nav {
 }
 
 
-/* =====================================================
+/* =========================================================
    SECTIONS
-===================================================== */
+========================================================= */
 
 section {
 
-    padding: 110px 0;
+    padding: 115px 0;
 
     border-bottom: 1px solid var(--line);
 
@@ -430,35 +594,82 @@ section {
 
 .section-label {
 
+    margin-bottom: 15px;
+
+    color: var(--accent);
+
+    font-family: "IBM Plex Mono", monospace;
+
     font-size: 10px;
 
-    color: #777;
-
-    letter-spacing: 2px;
-
-    text-transform: uppercase;
-
-    margin-bottom: 15px;
+    letter-spacing: .15em;
 
 }
 
 
 .section-title {
 
-    font-family: "Space Grotesk", sans-serif;
+    margin-bottom: 48px;
 
-    font-size: clamp(42px, 6vw, 68px);
+    font-family: "Sora", sans-serif;
 
-    letter-spacing: -3px;
+    font-size: clamp(42px, 6vw, 70px);
 
-    margin-bottom: 45px;
+    font-weight: 700;
+
+    letter-spacing: -.065em;
+
+    line-height: 1;
 
 }
 
 
-/* =====================================================
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(45px);
+
+    transition:
+
+        opacity .9s ease,
+
+        transform .9s cubic-bezier(.2,.7,.2,1);
+
+}
+
+
+.reveal.active {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+.reveal-delay-1 {
+    transition-delay: .12s;
+}
+
+
+.reveal-delay-2 {
+    transition-delay: .24s;
+}
+
+
+.reveal-delay-3 {
+    transition-delay: .36s;
+}
+
+
+/* =========================================================
    ABOUT
-===================================================== */
+========================================================= */
 
 .about {
 
@@ -466,18 +677,22 @@ section {
 
     grid-template-columns: 1fr 1.3fr;
 
-    gap: 80px;
+    gap: 90px;
 
 }
 
 
 .about-heading {
 
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Sora", sans-serif;
 
     font-size: 30px;
 
-    line-height: 1.15;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    letter-spacing: -.04em;
 
 }
 
@@ -486,19 +701,21 @@ section {
 
     color: var(--muted);
 
-    font-size: 15px;
+    font-size: 14px;
 
 }
 
 
 .about-text p {
+
     margin-bottom: 20px;
+
 }
 
 
-/* =====================================================
-   CONTENT CATEGORIES
-===================================================== */
+/* =========================================================
+   CREATOR CATEGORIES
+========================================================= */
 
 .categories {
 
@@ -506,18 +723,26 @@ section {
 
     grid-template-columns: repeat(2,1fr);
 
-    gap: 16px;
+    gap: 15px;
 
 }
 
 
 .category {
 
-    min-height: 270px;
+    min-height: 290px;
 
     padding: 30px;
 
-    background: var(--surface);
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.025),
+        transparent
+    );
 
     border: 1px solid var(--line);
 
@@ -529,96 +754,156 @@ section {
 
     justify-content: space-between;
 
-    transition: .3s;
+    transition:
+        transform .45s cubic-bezier(.2,.7,.2,1),
+        border-color .35s,
+        background .35s;
+
+}
+
+
+.category::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    right: -100px;
+    bottom: -100px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    opacity: 0;
+
+    filter: blur(50px);
+
+    transition: .5s;
 
 }
 
 
 .category:hover {
 
-    transform: translateY(-6px);
+    transform: translateY(-9px);
 
-    background: var(--surface-2);
+    border-color: rgba(105,232,255,.3);
 
-    border-color: #444;
+    background: var(--card2);
+
+}
+
+
+.category:hover::after {
+
+    opacity: .07;
 
 }
 
 
 .category-number {
 
-    color: #555;
+    color: #68717d;
 
-    font-size: 11px;
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 10px;
 
 }
 
 
 .category h3 {
 
-    font-family: "Space Grotesk", sans-serif;
+    margin-top: 35px;
 
-    font-size: 29px;
+    font-family: "Sora", sans-serif;
 
-    letter-spacing: -1px;
+    font-size: 28px;
+
+    font-weight: 600;
+
+    letter-spacing: -.04em;
 
 }
 
 
 .category p {
 
+    margin-top: 9px;
+
     color: var(--muted);
 
-    font-size: 13px;
-
-    margin-top: 10px;
+    font-size: 12.5px;
 
 }
 
 
 .category-link {
 
-    color: #aaa;
-
-    font-size: 11px;
-
     margin-top: 25px;
+
+    color: var(--accent);
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 9px;
+
+    letter-spacing: .1em;
 
 }
 
 
-/* =====================================================
-   FEATURED CONTENT
-===================================================== */
+/* =========================================================
+   FEATURED
+========================================================= */
 
 .featured {
 
     display: grid;
 
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1.25fr 1fr;
 
-    gap: 16px;
+    gap: 15px;
 
 }
 
 
 .featured-card {
 
-    background: var(--surface);
+    min-height: 340px;
+
+    padding: 35px;
 
     border: 1px solid var(--line);
 
     border-radius: var(--radius);
 
-    padding: 35px;
-
-    min-height: 330px;
+    background: var(--card);
 
     display: flex;
 
     flex-direction: column;
 
     justify-content: space-between;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition: .4s;
+
+}
+
+
+.featured-card:hover {
+
+    transform: translateY(-7px);
+
+    border-color: rgba(105,232,255,.3);
 
 }
 
@@ -627,130 +912,325 @@ section {
 
     background:
 
-    linear-gradient(
-        130deg,
-        rgba(255,255,255,.06),
-        transparent 55%
-    ),
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(105,232,255,.08),
+            transparent 30%
+        ),
 
-    var(--surface);
+        var(--card);
 
 }
 
 
 .featured-label {
 
-    font-size: 10px;
+    color: #6f7884;
 
-    color: #777;
+    font-family: "IBM Plex Mono", monospace;
 
-    letter-spacing: 2px;
+    font-size: 9px;
+
+    letter-spacing: .14em;
 
 }
 
 
 .featured-card h3 {
 
-    font-family: "Space Grotesk", sans-serif;
+    margin-top: 15px;
 
-    font-size: 35px;
+    font-family: "Sora", sans-serif;
 
-    letter-spacing: -1.5px;
+    font-size: 36px;
+
+    letter-spacing: -.05em;
 
 }
 
 
 .featured-card p {
 
+    margin-top: 10px;
+
     color: var(--muted);
 
-    font-size: 13px;
+    font-size: 12.5px;
 
 }
 
 
-/* =====================================================
-   MUSIC
-===================================================== */
+/* =========================================================
+   PHOTO / VIDEO
+========================================================= */
 
-.music-card {
+.media-grid {
 
-    background: var(--surface);
+    display: grid;
+
+    grid-template-columns: repeat(2,1fr);
+
+    gap: 15px;
+
+}
+
+
+.media-card {
+
+    min-height: 360px;
 
     border: 1px solid var(--line);
 
-    border-radius: 20px;
+    border-radius: var(--radius);
 
-    padding: 45px;
+    overflow: hidden;
 
     position: relative;
 
-    overflow: hidden;
+    background: var(--card);
+
+    transition: .45s;
 
 }
 
 
-.music-card::before {
+.media-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: rgba(105,232,255,.35);
+
+}
+
+
+.media-visual {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(105,232,255,.1),
+            transparent 45%,
+            rgba(167,139,250,.08)
+        );
+
+}
+
+
+.media-visual::before {
 
     content: "";
 
     position: absolute;
 
-    width: 300px;
-    height: 300px;
-
-    right: -100px;
-    top: -100px;
+    width: 220px;
+    height: 220px;
 
     border-radius: 50%;
 
-    background: white;
+    top: 25%;
+    left: 35%;
 
-    opacity: .04;
+    background: rgba(255,255,255,.04);
 
-    filter: blur(70px);
+    filter: blur(45px);
+
+    transition: .5s;
 
 }
 
 
-.music-small {
+.media-card:hover .media-visual::before {
 
-    color: #777;
+    transform: scale(1.5);
 
-    font-size: 10px;
+}
 
-    letter-spacing: 2px;
+
+.media-content {
+
+    position: absolute;
+
+    inset: auto 0 0 0;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(5,6,8,.95)
+        );
+
+}
+
+
+.media-number {
+
+    color: var(--accent);
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 9px;
+
+    letter-spacing: .1em;
+
+}
+
+
+.media-content h3 {
+
+    margin-top: 8px;
+
+    font-family: "Sora", sans-serif;
+
+    font-size: 30px;
+
+    letter-spacing: -.04em;
+
+}
+
+
+.media-content p {
+
+    margin-top: 7px;
+
+    color: #9ca5b2;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   MUSIC / NILAVE
+========================================================= */
+
+.music-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 50px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 24px;
+
+    background:
+
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(105,232,255,.08),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(167,139,250,.06),
+            transparent 30%
+        ),
+
+        var(--card);
+
+}
+
+
+.music-card::after {
+
+    content: "🌙";
+
+    position: absolute;
+
+    right: 7%;
+
+    top: 10%;
+
+    font-size: clamp(80px,12vw,150px);
+
+    opacity: .08;
+
+    animation: moonFloat 5s ease-in-out infinite;
+
+}
+
+
+@keyframes moonFloat {
+
+    0%,100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+
+}
+
+
+.music-label {
+
+    color: var(--accent);
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 9px;
+
+    letter-spacing: .16em;
 
 }
 
 
 .music-card h3 {
 
-    font-family: "Space Grotesk", sans-serif;
-
-    font-size: clamp(55px,8vw,90px);
-
-    letter-spacing: -5px;
-
     margin-top: 15px;
+
+    font-family: "Sora", sans-serif;
+
+    font-size: clamp(60px,9vw,105px);
+
+    font-weight: 800;
+
+    letter-spacing: -.08em;
+
+    line-height: .9;
 
 }
 
 
 .music-card p {
 
-    color: var(--muted);
-
     max-width: 650px;
 
-    margin-top: 15px;
+    margin-top: 20px;
+
+    color: var(--muted);
+
+    font-size: 14px;
 
 }
 
 
-/* =====================================================
+.music-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 30px;
+
+}
+
+
+/* =========================================================
    SOCIALS
-===================================================== */
+========================================================= */
 
 .social-grid {
 
@@ -767,22 +1247,24 @@ section {
 
     padding: 25px;
 
-    background: var(--surface);
-
     border: 1px solid var(--line);
 
-    border-radius: 13px;
+    border-radius: 14px;
 
-    transition: .25s;
+    background: var(--card);
+
+    transition: .35s;
 
 }
 
 
 .social:hover {
 
-    transform: translateY(-5px);
+    transform: translateY(-7px) scale(1.01);
 
-    border-color: #555;
+    border-color: rgba(105,232,255,.35);
+
+    background: var(--card2);
 
 }
 
@@ -791,47 +1273,57 @@ section {
 
     display: block;
 
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Sora", sans-serif;
 
-    font-size: 18px;
+    font-size: 17px;
 
 }
 
 
 .social span {
 
-    color: #777;
+    display: block;
 
-    font-size: 11px;
+    margin-top: 4px;
+
+    color: #727c88;
+
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 9px;
 
 }
 
 
-/* =====================================================
+/* =========================================================
    CONTACT
-===================================================== */
+========================================================= */
 
 .contact {
 
     text-align: center;
 
-    padding: 140px 0;
+    padding: 145px 0;
 
 }
 
 
 .contact .section-title {
+
     margin-bottom: 15px;
+
 }
 
 
 .contact p {
 
-    max-width: 600px;
+    max-width: 620px;
 
     margin: auto;
 
     color: var(--muted);
+
+    font-size: 14px;
 
 }
 
@@ -851,9 +1343,9 @@ section {
 }
 
 
-/* =====================================================
+/* =========================================================
    FOOTER
-===================================================== */
+========================================================= */
 
 footer {
 
@@ -861,44 +1353,48 @@ footer {
 
     text-align: center;
 
-    color: #555;
+    color: #59616c;
 
-    font-size: 11px;
+    font-family: "IBM Plex Mono", monospace;
+
+    font-size: 9px;
+
+    letter-spacing: .05em;
 
 }
 
 
-/* =====================================================
-   ANIMATIONS
-===================================================== */
+/* =========================================================
+   HERO LOAD ANIMATION
+========================================================= */
 
-.fade {
+.hero-animate {
 
     opacity: 0;
 
-    transform: translateY(25px);
+    transform: translateY(30px);
 
-    animation: fadeUp .8s ease forwards;
+    animation: heroIn .9s cubic-bezier(.2,.7,.2,1) forwards;
 
 }
 
 
-.delay-1 {
+.hero-delay-1 {
     animation-delay: .15s;
 }
 
 
-.delay-2 {
+.hero-delay-2 {
     animation-delay: .3s;
 }
 
 
-.delay-3 {
+.hero-delay-3 {
     animation-delay: .45s;
 }
 
 
-@keyframes fadeUp {
+@keyframes heroIn {
 
     to {
 
@@ -911,27 +1407,22 @@ footer {
 }
 
 
-/* =====================================================
+/* =========================================================
    MOBILE
-===================================================== */
+========================================================= */
 
-@media(max-width:800px) {
+@media(max-width:850px) {
 
     .nav-links {
         display: none;
     }
 
 
-    .hero {
-        min-height: 90vh;
-    }
-
-
     .hero h1 {
 
-        font-size: 58px;
+        font-size: 62px;
 
-        letter-spacing: -3px;
+        letter-spacing: -.065em;
 
     }
 
@@ -959,6 +1450,13 @@ footer {
     }
 
 
+    .media-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
     .social-grid {
 
         grid-template-columns: repeat(2,1fr);
@@ -980,30 +1478,46 @@ footer {
     }
 
 
+    .hero {
+
+        min-height: 90vh;
+
+    }
+
+
     .hero h1 {
 
-        font-size: 47px;
+        font-size: 48px;
 
-        letter-spacing: -2px;
+        line-height: .92;
 
     }
 
 
     .hero-subtitle {
+
         font-size: 17px;
+
+    }
+
+
+    .hero-description {
+
+        font-size: 13px;
+
     }
 
 
     .section-title {
 
-        font-size: 42px;
+        font-size: 43px;
 
     }
 
 
     .category {
 
-        min-height: 240px;
+        min-height: 245px;
 
     }
 
@@ -1012,7 +1526,21 @@ footer {
 
         min-height: 280px;
 
-        padding: 25px;
+        padding: 27px;
+
+    }
+
+
+    .featured-card h3 {
+
+        font-size: 29px;
+
+    }
+
+
+    .media-card {
+
+        min-height: 300px;
 
     }
 
@@ -1026,9 +1554,14 @@ footer {
 
     .music-card h3 {
 
-        font-size: 58px;
+        font-size: 60px;
 
-        letter-spacing: -3px;
+    }
+
+
+    .music-card::after {
+
+        font-size: 80px;
 
     }
 
@@ -1049,6 +1582,11 @@ footer {
 <body>
 
 
+<!-- CURSOR GLOW -->
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+
 <!-- =====================================================
      NAVIGATION
 ===================================================== -->
@@ -1057,10 +1595,9 @@ footer {
 
 <div class="nav-inner">
 
-
 <a href="#home" class="logo">
 
-Bhuvan<span> / Creator</span>
+Bhuvan<span>.</span>
 
 </a>
 
@@ -1076,6 +1613,10 @@ Bhuvan<span> / Creator</span>
 </li>
 
 <li>
+<a href="#media">Media</a>
+</li>
+
+<li>
 <a href="#music">Music</a>
 </li>
 
@@ -1083,12 +1624,7 @@ Bhuvan<span> / Creator</span>
 <a href="#socials">Socials</a>
 </li>
 
-<li>
-<a href="#contact">Contact</a>
-</li>
-
 </ul>
-
 
 </div>
 
@@ -1101,59 +1637,54 @@ Bhuvan<span> / Creator</span>
 
 <header class="hero" id="home">
 
+<div class="hero-orb orb-one"></div>
+
+<div class="hero-orb orb-two"></div>
+
+
 <div class="container hero-content">
 
 
-<div class="creator-label fade">
+<div class="creator-label hero-animate">
 
-CREATOR · TECHNOLOGY · MUSIC
+CREATOR · AI · TECH · MUSIC
 
 </div>
 
 
-<h1 class="fade delay-1">
+<h1 class="hero-animate hero-delay-1">
 
 BUILT.<br>
 
 CREATED.<br>
 
-<span>SHARED.</span>
+<span class="gradient">SHARED.</span>
 
 </h1>
 
 
-<p class="hero-subtitle fade delay-2">
+<p class="hero-subtitle hero-animate hero-delay-2">
 
 Tech, AI, Stories & Everything I'm Curious About.
 
 </p>
 
 
-<p class="hero-description fade delay-2">
+<p class="hero-description hero-animate hero-delay-2">
 
-I create content around technology, artificial intelligence,
-career growth, content creation and original music.
+I create content around artificial intelligence,
+technology, career growth, photography, videography,
+storytelling and original music.
 
 </p>
 
 
-<div class="hero-buttons fade delay-3">
+<div class="hero-buttons hero-animate hero-delay-3">
 
 
-<a
-href="#content"
-class="btn btn-primary">
+<a href="#content" class="btn btn-primary">
 
-Explore Content
-
-</a>
-
-
-<a
-href="#contact"
-class="btn">
-
-Let's Collaborate
+Explore Content ↓
 
 </a>
 
@@ -1196,27 +1727,21 @@ Instagram ↗
 <div class="marquee-track">
 
 <span>AI</span>
-
 <span>TECHNOLOGY</span>
-
 <span>CAREER</span>
-
 <span>CONTENT CREATION</span>
-
+<span>PHOTOGRAPHY</span>
+<span>VIDEOGRAPHY</span>
 <span>MUSIC</span>
-
 <span>STORYTELLING</span>
 
 <span>AI</span>
-
 <span>TECHNOLOGY</span>
-
 <span>CAREER</span>
-
 <span>CONTENT CREATION</span>
-
+<span>PHOTOGRAPHY</span>
+<span>VIDEOGRAPHY</span>
 <span>MUSIC</span>
-
 <span>STORYTELLING</span>
 
 </div>
@@ -1233,14 +1758,14 @@ Instagram ↗
 <div class="container">
 
 
-<div class="section-label">
+<div class="section-label reveal">
 
 01 / ABOUT
 
 </div>
 
 
-<h2 class="section-title">
+<h2 class="section-title reveal">
 
 Beyond the screen.
 
@@ -1250,7 +1775,7 @@ Beyond the screen.
 <div class="about">
 
 
-<div class="about-heading">
+<div class="about-heading reveal">
 
 Creating things that
 people can learn from,
@@ -1259,21 +1784,21 @@ enjoy and remember.
 </div>
 
 
-<div class="about-text">
+<div class="about-text reveal reveal-delay-1">
 
 <p>
 
 I'm Bhuvan PR — an engineer, learner and creator
 who enjoys exploring technology and turning ideas
-into content.
+into meaningful content.
 
 </p>
 
 
 <p>
 
-My content interests include AI tools, technology,
-career development, placement preparation,
+My creative interests include AI tools, technology,
+career development, photography, videography,
 content creation and storytelling.
 
 </p>
@@ -1282,8 +1807,8 @@ content creation and storytelling.
 <p>
 
 I also create original music and experiment with
-different creative formats for YouTube, Instagram
-and other digital platforms.
+different visual formats for YouTube, Instagram
+and digital platforms.
 
 </p>
 
@@ -1297,7 +1822,7 @@ and other digital platforms.
 
 
 <!-- =====================================================
-     CONTENT CATEGORIES
+     CONTENT
 ===================================================== -->
 
 <section id="content">
@@ -1305,14 +1830,14 @@ and other digital platforms.
 <div class="container">
 
 
-<div class="section-label">
+<div class="section-label reveal">
 
 02 / CONTENT
 
 </div>
 
 
-<h2 class="section-title">
+<h2 class="section-title reveal">
 
 What I create.
 
@@ -1322,31 +1847,22 @@ What I create.
 <div class="categories">
 
 
-<!-- AI -->
-
-<div class="category">
+<div class="category reveal">
 
 <div class="category-number">
-
 01 / AI + TECH
-
 </div>
 
 
 <div>
 
-<h3>
-
-AI & Technology
-
-</h3>
-
+<h3>AI & Technology</h3>
 
 <p>
 
 AI tools, AI video creation,
 technology experiments,
-tutorials and useful tech discoveries.
+tutorials and useful discoveries.
 
 </p>
 
@@ -1354,37 +1870,26 @@ tutorials and useful tech discoveries.
 
 
 <div class="category-link">
-
 EXPLORE →
-
 </div>
 
 </div>
 
 
-<!-- CAREER -->
-
-<div class="category">
+<div class="category reveal reveal-delay-1">
 
 <div class="category-number">
-
 02 / CAREER
-
 </div>
 
 
 <div>
 
-<h3>
-
-Career & Jobs
-
-</h3>
-
+<h3>Career & Jobs</h3>
 
 <p>
 
-Job hunting, interview preparation,
+Job hunting, interviews,
 resume tips, placement preparation
 and career lessons.
 
@@ -1394,39 +1899,28 @@ and career lessons.
 
 
 <div class="category-link">
-
 EXPLORE →
-
 </div>
 
 </div>
 
 
-<!-- CONTENT -->
-
-<div class="category">
+<div class="category reveal reveal-delay-2">
 
 <div class="category-number">
-
 03 / CREATIVE
-
 </div>
 
 
 <div>
 
-<h3>
-
-Content Creation
-
-</h3>
-
+<h3>Content Creation</h3>
 
 <p>
 
-Reels, YouTube videos, editing,
-storytelling and experiments in
-digital content.
+Reels, YouTube videos,
+editing, storytelling and
+creative experiments.
 
 </p>
 
@@ -1434,39 +1928,86 @@ digital content.
 
 
 <div class="category-link">
-
 EXPLORE →
-
 </div>
 
 </div>
 
 
-<!-- MUSIC -->
-
-<div class="category">
+<div class="category reveal reveal-delay-3">
 
 <div class="category-number">
-
-04 / MUSIC
-
+04 / VISUALS
 </div>
 
 
 <div>
 
-<h3>
+<h3>Photography</h3>
 
-Original Music
+<p>
 
-</h3>
+Capturing people, places,
+moments, details and visual
+stories through photography.
 
+</p>
+
+</div>
+
+
+<div class="category-link">
+EXPLORE →
+</div>
+
+</div>
+
+
+<div class="category reveal">
+
+<div class="category-number">
+05 / VIDEO
+</div>
+
+
+<div>
+
+<h3>Videography</h3>
+
+<p>
+
+Cinematic videos, short-form
+content, music visuals,
+storytelling and experiments.
+
+</p>
+
+</div>
+
+
+<div class="category-link">
+EXPLORE →
+</div>
+
+</div>
+
+
+<div class="category reveal reveal-delay-1">
+
+<div class="category-number">
+06 / MUSIC
+</div>
+
+
+<div>
+
+<h3>Original Music</h3>
 
 <p>
 
 Original songs, music projects,
-visual concepts and behind-the-scenes
-creative work.
+visual concepts and creative
+experiments.
 
 </p>
 
@@ -1474,13 +2015,10 @@ creative work.
 
 
 <div class="category-link">
-
 EXPLORE →
-
 </div>
 
 </div>
-
 
 </div>
 
@@ -1490,7 +2028,7 @@ EXPLORE →
 
 
 <!-- =====================================================
-     FEATURED CONTENT
+     FEATURED
 ===================================================== -->
 
 <section>
@@ -1498,14 +2036,14 @@ EXPLORE →
 <div class="container">
 
 
-<div class="section-label">
+<div class="section-label reveal">
 
 03 / FEATURED
 
 </div>
 
 
-<h2 class="section-title">
+<h2 class="section-title reveal">
 
 Things I'm building.
 
@@ -1515,13 +2053,11 @@ Things I'm building.
 <div class="featured">
 
 
-<div class="featured-card large">
+<div class="featured-card large reveal">
 
 
 <div class="featured-label">
-
 CREATOR PROJECT
-
 </div>
 
 
@@ -1544,9 +2080,7 @@ storytelling, visuals and social media content.
 </div>
 
 
-<a
-href="#contact"
-class="btn">
+<a href="#contact" class="btn">
 
 Collaborate ↗
 
@@ -1555,13 +2089,11 @@ Collaborate ↗
 </div>
 
 
-<div class="featured-card">
+<div class="featured-card reveal reveal-delay-1">
 
 
 <div class="featured-label">
-
 CAREER CONTENT
-
 </div>
 
 
@@ -1576,17 +2108,15 @@ Placement Preparation
 
 <p>
 
-Sharing useful resources, preparation
-ideas and lessons from the job search journey.
+Sharing useful resources, preparation ideas
+and lessons from the job search journey.
 
 </p>
 
 </div>
 
 
-<a
-href="#contact"
-class="btn">
+<a href="#contact" class="btn">
 
 Work With Me ↗
 
@@ -1594,6 +2124,95 @@ Work With Me ↗
 
 </div>
 
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PHOTOGRAPHY + VIDEOGRAPHY
+===================================================== -->
+
+<section id="media">
+
+<div class="container">
+
+
+<div class="section-label reveal">
+
+04 / VISUAL STORYTELLING
+
+</div>
+
+
+<h2 class="section-title reveal">
+
+Frames & stories.
+
+</h2>
+
+
+<div class="media-grid">
+
+
+<div class="media-card reveal">
+
+<div class="media-visual"></div>
+
+
+<div class="media-content">
+
+<div class="media-number">
+01 / PHOTOGRAPHY
+</div>
+
+
+<h3>
+Photography
+</h3>
+
+
+<p>
+
+Moments, people, places and
+visual stories captured through my lens.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="media-card reveal reveal-delay-1">
+
+<div class="media-visual"></div>
+
+
+<div class="media-content">
+
+<div class="media-number">
+02 / VIDEOGRAPHY
+</div>
+
+
+<h3>
+Videography
+</h3>
+
+
+<p>
+
+Short films, reels, music visuals,
+cinematic shots and storytelling.
+
+</p>
+
+</div>
+
+</div>
 
 </div>
 
@@ -1603,7 +2222,7 @@ Work With Me ↗
 
 
 <!-- =====================================================
-     MUSIC
+     NILAVE MUSIC
 ===================================================== -->
 
 <section id="music">
@@ -1611,56 +2230,65 @@ Work With Me ↗
 <div class="container">
 
 
-<div class="section-label">
+<div class="section-label reveal">
 
-04 / MUSIC
+05 / ORIGINAL MUSIC
 
 </div>
 
 
-<h2 class="section-title">
+<h2 class="section-title reveal">
 
 A different side of me.
 
 </h2>
 
 
-<div class="music-card">
+<div class="music-card reveal">
 
 
-<div class="music-small">
+<div class="music-label">
 
-ORIGINAL MUSIC / 01
+ORIGINAL SONG / 01
 
 </div>
 
 
 <h3>
-
 NILAVE
-
 </h3>
 
 
 <p>
 
-An original Tamil song created as part of my
-music journey — combining storytelling,
-emotion and visual imagination.
+An original Tamil song created from the heart —
+combining emotion, storytelling, music and visual
+imagination.
 
 </p>
 
 
-<div style="margin-top:25px;">
+<div class="music-actions">
 
 
 <a
-href="https://www.youtube.com/"
+href="https://www.youtube.com/watch?v=zhGKXCMoQuc"
 target="_blank"
 rel="noopener noreferrer"
 class="btn btn-primary">
 
-Listen / Watch ↗
+▶ Watch NILAVE
+
+</a>
+
+
+<a
+href="https://youtube.com/@lifeofbhuvan"
+target="_blank"
+rel="noopener noreferrer"
+class="btn">
+
+More on YouTube ↗
 
 </a>
 
@@ -1675,7 +2303,7 @@ Listen / Watch ↗
 
 
 <!-- =====================================================
-     SOCIAL MEDIA
+     SOCIALS
 ===================================================== -->
 
 <section id="socials">
@@ -1683,14 +2311,14 @@ Listen / Watch ↗
 <div class="container">
 
 
-<div class="section-label">
+<div class="section-label reveal">
 
-05 / SOCIALS
+06 / SOCIALS
 
 </div>
 
 
-<h2 class="section-title">
+<h2 class="section-title reveal">
 
 Find me online.
 
@@ -1700,13 +2328,11 @@ Find me online.
 <div class="social-grid">
 
 
-<!-- YOUTUBE -->
-
 <a
 href="https://youtube.com/@lifeofbhuvan"
 target="_blank"
 rel="noopener noreferrer"
-class="social">
+class="social reveal">
 
 <strong>YouTube</strong>
 
@@ -1715,13 +2341,11 @@ class="social">
 </a>
 
 
-<!-- INSTAGRAM -->
-
 <a
 href="https://www.instagram.com/bhuvvnn"
 target="_blank"
 rel="noopener noreferrer"
-class="social">
+class="social reveal reveal-delay-1">
 
 <strong>Instagram</strong>
 
@@ -1730,13 +2354,11 @@ class="social">
 </a>
 
 
-<!-- GITHUB -->
-
 <a
 href="https://github.com/4bhuvan"
 target="_blank"
 rel="noopener noreferrer"
-class="social">
+class="social reveal reveal-delay-2">
 
 <strong>GitHub</strong>
 
@@ -1745,20 +2367,17 @@ class="social">
 </a>
 
 
-<!-- LINKEDIN -->
-
 <a
 href="https://www.linkedin.com/in/bhuvanpr/"
 target="_blank"
 rel="noopener noreferrer"
-class="social">
+class="social reveal reveal-delay-3">
 
 <strong>LinkedIn</strong>
 
 <span>Professional Profile ↗</span>
 
 </a>
-
 
 </div>
 
@@ -1776,31 +2395,32 @@ class="social">
 <div class="container">
 
 
-<div class="section-label">
+<div class="section-label reveal">
 
-06 / COLLABORATE
+07 / COLLABORATE
 
 </div>
 
 
-<h2 class="section-title">
+<h2 class="section-title reveal">
 
 Let's create something.
 
 </h2>
 
 
-<p>
+<p class="reveal">
 
 Interested in collaborations, AI content,
-technology projects, creative work or music?
+technology projects, photography, videography,
+creative work or music?
 
 Let's connect.
 
 </p>
 
 
-<div class="contact-buttons">
+<div class="contact-buttons reveal">
 
 
 <a
@@ -1833,7 +2453,6 @@ YouTube ↗
 
 </a>
 
-
 </div>
 
 </div>
@@ -1854,6 +2473,209 @@ YouTube ↗
 </div>
 
 </footer>
+
+
+<script>
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const revealElements =
+document.querySelectorAll(".reveal");
+
+
+const revealObserver =
+new IntersectionObserver(
+
+(entries) => {
+
+    entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("active");
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+},
+
+{
+    threshold: 0.12
+}
+
+);
+
+
+revealElements.forEach((element) => {
+
+    revealObserver.observe(element);
+
+});
+
+
+/* =========================================================
+   CURSOR GLOW
+========================================================= */
+
+const cursorGlow =
+document.getElementById("cursorGlow");
+
+
+document.addEventListener("mousemove", (event) => {
+
+    cursorGlow.style.left =
+        event.clientX + "px";
+
+    cursorGlow.style.top =
+        event.clientY + "px";
+
+});
+
+
+/* =========================================================
+   NAVBAR SCROLL EFFECT
+========================================================= */
+
+const nav =
+document.querySelector("nav");
+
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 50) {
+
+        nav.style.background =
+            "rgba(5,6,8,.9)";
+
+    } else {
+
+        nav.style.background =
+            "rgba(5,6,8,.72)";
+
+    }
+
+});
+
+
+/* =========================================================
+   3D CARD TILT
+========================================================= */
+
+const cards =
+document.querySelectorAll(
+    ".category, .featured-card, .social"
+);
+
+
+cards.forEach((card) => {
+
+    card.addEventListener("mousemove", (event) => {
+
+        if (window.innerWidth < 850) return;
+
+        const rect =
+            card.getBoundingClientRect();
+
+        const x =
+            event.clientX - rect.left;
+
+        const y =
+            event.clientY - rect.top;
+
+        const centerX =
+            rect.width / 2;
+
+        const centerY =
+            rect.height / 2;
+
+        const rotateX =
+            ((y - centerY) / centerY) * -2;
+
+        const rotateY =
+            ((x - centerX) / centerX) * 2;
+
+        card.style.transform =
+            `perspective(900px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)
+             translateY(-5px)`;
+
+    });
+
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform = "";
+
+    });
+
+});
+
+
+/* =========================================================
+   ACTIVE NAVIGATION
+========================================================= */
+
+const sections =
+document.querySelectorAll("section[id]");
+
+const navLinks =
+document.querySelectorAll(".nav-links a");
+
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach((section) => {
+
+        const sectionTop =
+            section.offsetTop - 150;
+
+        if (window.scrollY >= sectionTop) {
+
+            current = section.getAttribute("id");
+
+        }
+
+    });
+
+
+    navLinks.forEach((link) => {
+
+        link.style.color = "";
+
+        if (
+            link.getAttribute("href") ===
+            "#" + current
+        ) {
+
+            link.style.color =
+                "var(--accent)";
+
+        }
+
+    });
+
+});
+
+
+/* =========================================================
+   DISABLE CURSOR EFFECT ON TOUCH
+========================================================= */
+
+if ("ontouchstart" in window) {
+
+    cursorGlow.style.display = "none";
+
+}
+
+</script>
 
 
 </body>
