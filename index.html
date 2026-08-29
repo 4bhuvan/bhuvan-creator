@@ -1,2683 +1,538 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Bhuvan PR | Creator</title>
-
-<meta name="description"
-content="Bhuvan PR — Creator focused on AI, technology, career, photography, videography, content creation and original music.">
-
-<meta name="author" content="Bhuvan PR">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
-rel="stylesheet">
-
-<style>
-
-/* =========================================================
-   ROOT
-========================================================= */
-
-:root {
-
-    --bg: #050608;
-    --bg2: #090b10;
-    --card: #0d1016;
-    --card2: #11151d;
-
-    --text: #f5f7fa;
-    --muted: #929baa;
-    --soft: #c7cdd6;
-
-    --line: rgba(255,255,255,.09);
-
-    --accent: #69e8ff;
-    --accent2: #a78bfa;
-
-    --radius: 20px;
-
-}
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-
-    background:
-        radial-gradient(
-            circle at 80% 10%,
-            rgba(105,232,255,.06),
-            transparent 28%
-        ),
-        radial-gradient(
-            circle at 10% 60%,
-            rgba(167,139,250,.04),
-            transparent 30%
-        ),
-        var(--bg);
-
-    color: var(--text);
-
-    font-family: "Manrope", sans-serif;
-
-    line-height: 1.7;
-
-    overflow-x: hidden;
-
-}
-
-body::selection {
-    background: var(--accent);
-    color: #000;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-}
-
-.container {
-    width: min(1180px, 90%);
-    margin: auto;
-}
-
-
-/* =========================================================
-   CUSTOM CURSOR GLOW
-========================================================= */
-
-.cursor-glow {
-
-    position: fixed;
-
-    width: 280px;
-    height: 280px;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(105,232,255,.08),
-            transparent 65%
-        );
-
-    pointer-events: none;
-
-    transform: translate(-50%, -50%);
-
-    z-index: 0;
-
-}
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-nav {
-
-    position: fixed;
-
-    top: 0;
-    left: 0;
-    right: 0;
-
-    z-index: 1000;
-
-    background: rgba(5,6,8,.72);
-
-    backdrop-filter: blur(20px);
-
-    -webkit-backdrop-filter: blur(20px);
-
-    border-bottom: 1px solid rgba(255,255,255,.06);
-
-}
-
-
-.nav-inner {
-
-    width: min(1180px, 90%);
-
-    height: 72px;
-
-    margin: auto;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-}
-
-
-.logo {
-
-    font-family: "Sora", sans-serif;
-
-    font-size: 22px;
-
-    font-weight: 700;
-
-    letter-spacing: -.06em;
-
-}
-
-
-.logo span {
-
-    color: var(--accent);
-
-}
-
-
-.nav-links {
-
-    display: flex;
-
-    gap: 25px;
-
-    list-style: none;
-
-}
-
-
-.nav-links a {
-
-    font-size: 12px;
-
-    color: var(--muted);
-
-    transition: .3s;
-
-}
-
-
-.nav-links a:hover {
-
-    color: var(--accent);
-
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-
-    min-height: 100vh;
-
-    display: flex;
-
-    align-items: center;
-
-    position: relative;
-
-    overflow: hidden;
-
-    padding-top: 80px;
-
-}
-
-
-.hero-orb {
-
-    position: absolute;
-
-    border-radius: 50%;
-
-    filter: blur(80px);
-
-    pointer-events: none;
-
-    animation: floatOrb 8s ease-in-out infinite;
-
-}
-
-
-.orb-one {
-
-    width: 350px;
-    height: 350px;
-
-    background: rgba(105,232,255,.08);
-
-    right: -100px;
-    top: 150px;
-
-}
-
-
-.orb-two {
-
-    width: 280px;
-    height: 280px;
-
-    background: rgba(167,139,250,.06);
-
-    left: -100px;
-    bottom: 50px;
-
-    animation-delay: -3s;
-
-}
-
-
-@keyframes floatOrb {
-
-    0%,100% {
-        transform: translate(0,0) scale(1);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhuvan PR — Visuals, Films & Creator Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0a0b10;
+      --card-bg: #12151f;
+      --accent: #ff3366;
+      --cyan: #00f0ff;
+      --text: #f0f2f5;
+      --text-muted: #8e95a5;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(0, 240, 255, 0.35);
     }
 
-    50% {
-        transform: translate(20px,-25px) scale(1.08);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-}
-
-
-.hero-content {
-
-    position: relative;
-
-    z-index: 2;
-
-}
-
-
-.creator-label {
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 9px;
-
-    padding: 7px 13px;
-
-    border: 1px solid var(--line);
-
-    border-radius: 30px;
-
-    color: #aeb6c2;
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 10px;
-
-    letter-spacing: .04em;
-
-    margin-bottom: 28px;
-
-    animation: pulseBorder 3s ease-in-out infinite;
-
-}
-
-
-.creator-label::before {
-
-    content: "";
-
-    width: 7px;
-    height: 7px;
-
-    border-radius: 50%;
-
-    background: var(--accent);
-
-    box-shadow: 0 0 15px var(--accent);
-
-}
-
-
-@keyframes pulseBorder {
-
-    0%,100% {
-        box-shadow: 0 0 0 rgba(105,232,255,0);
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    50% {
-        box-shadow: 0 0 25px rgba(105,232,255,.08);
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 11, 16, 0.85);
+      backdrop-filter: blur(14px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
     }
 
-}
-
-
-.hero h1 {
-
-    font-family: "Sora", sans-serif;
-
-    font-size: clamp(60px, 10vw, 125px);
-
-    font-weight: 800;
-
-    line-height: .88;
-
-    letter-spacing: -.075em;
-
-    max-width: 1050px;
-
-}
-
-
-.hero h1 .gradient {
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--accent),
-            #fff,
-            var(--accent2)
-        );
-
-    background-size: 200% auto;
-
-    color: transparent;
-
-    -webkit-background-clip: text;
-
-    background-clip: text;
-
-    animation: gradientMove 5s linear infinite;
-
-}
-
-
-@keyframes gradientMove {
-
-    to {
-        background-position: 200% center;
+    .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+      color: #fff;
     }
 
-}
-
-
-.hero-subtitle {
-
-    margin-top: 32px;
-
-    color: #d9dee6;
-
-    font-size: 20px;
-
-    max-width: 700px;
-
-}
-
-
-.hero-description {
-
-    margin-top: 12px;
-
-    color: var(--muted);
-
-    font-size: 14px;
-
-    max-width: 680px;
-
-}
-
-
-.hero-buttons {
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 10px;
-
-    margin-top: 32px;
-
-}
-
-
-/* =========================================================
-   BUTTONS
-========================================================= */
-
-.btn {
-
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 7px;
-
-    padding: 12px 19px;
-
-    border: 1px solid var(--line);
-
-    border-radius: 10px;
-
-    font-size: 12px;
-
-    font-weight: 700;
-
-    transition:
-        transform .3s,
-        border-color .3s,
-        background .3s,
-        box-shadow .3s;
-
-}
-
-
-.btn:hover {
-
-    transform: translateY(-4px);
-
-    border-color: rgba(105,232,255,.5);
-
-    box-shadow: 0 12px 35px rgba(0,0,0,.3);
-
-}
-
-
-.btn-primary {
-
-    background: var(--accent);
-
-    color: #031015;
-
-    border-color: var(--accent);
-
-}
-
-
-.btn-primary:hover {
-
-    box-shadow:
-        0 10px 35px rgba(105,232,255,.18);
-
-}
-
-
-/* =========================================================
-   MARQUEE
-========================================================= */
-
-.marquee {
-
-    overflow: hidden;
-
-    border-top: 1px solid var(--line);
-
-    border-bottom: 1px solid var(--line);
-
-    padding: 18px 0;
-
-    white-space: nowrap;
-
-    background: rgba(255,255,255,.015);
-
-}
-
-
-.marquee-track {
-
-    display: inline-flex;
-
-    animation: marquee 28s linear infinite;
-
-}
-
-
-.marquee span {
-
-    margin-right: 55px;
-
-    color: #69727f;
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 10px;
-
-    letter-spacing: .16em;
-
-}
-
-
-@keyframes marquee {
-
-    from {
-        transform: translateX(0);
+    .brand span {
+      color: var(--accent);
     }
-
-    to {
-        transform: translateX(-50%);
-    }
-
-}
-
-
-/* =========================================================
-   SECTIONS
-========================================================= */
-
-section {
-
-    padding: 115px 0;
-
-    border-bottom: 1px solid var(--line);
-
-}
-
-
-.section-label {
-
-    margin-bottom: 15px;
-
-    color: var(--accent);
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 10px;
-
-    letter-spacing: .15em;
-
-}
-
-
-.section-title {
-
-    margin-bottom: 48px;
-
-    font-family: "Sora", sans-serif;
-
-    font-size: clamp(42px, 6vw, 70px);
-
-    font-weight: 700;
-
-    letter-spacing: -.065em;
-
-    line-height: 1;
-
-}
-
-
-/* =========================================================
-   SCROLL REVEAL
-========================================================= */
-
-.reveal {
-
-    opacity: 0;
-
-    transform: translateY(45px);
-
-    transition:
-
-        opacity .9s ease,
-
-        transform .9s cubic-bezier(.2,.7,.2,1);
-
-}
-
-
-.reveal.active {
-
-    opacity: 1;
-
-    transform: translateY(0);
-
-}
-
-
-.reveal-delay-1 {
-    transition-delay: .12s;
-}
-
-
-.reveal-delay-2 {
-    transition-delay: .24s;
-}
-
-
-.reveal-delay-3 {
-    transition-delay: .36s;
-}
-
-
-/* =========================================================
-   ABOUT
-========================================================= */
-
-.about {
-
-    display: grid;
-
-    grid-template-columns: 1fr 1.3fr;
-
-    gap: 90px;
-
-}
-
-
-.about-heading {
-
-    font-family: "Sora", sans-serif;
-
-    font-size: 30px;
-
-    font-weight: 600;
-
-    line-height: 1.2;
-
-    letter-spacing: -.04em;
-
-}
-
-
-.about-text {
-
-    color: var(--muted);
-
-    font-size: 14px;
-
-}
-
-
-.about-text p {
-
-    margin-bottom: 20px;
-
-}
-
-
-/* =========================================================
-   CREATOR CATEGORIES
-========================================================= */
-
-.categories {
-
-    display: grid;
-
-    grid-template-columns: repeat(2,1fr);
-
-    gap: 15px;
-
-}
-
-
-.category {
-
-    min-height: 290px;
-
-    padding: 30px;
-
-    position: relative;
-
-    overflow: hidden;
-
-    background: linear-gradient(
-        145deg,
-        rgba(255,255,255,.025),
-        transparent
-    );
-
-    border: 1px solid var(--line);
-
-    border-radius: var(--radius);
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-
-    transition:
-        transform .45s cubic-bezier(.2,.7,.2,1),
-        border-color .35s,
-        background .35s;
-
-}
-
-
-.category::after {
-
-    content: "";
-
-    position: absolute;
-
-    width: 180px;
-    height: 180px;
-
-    right: -100px;
-    bottom: -100px;
-
-    border-radius: 50%;
-
-    background: var(--accent);
-
-    opacity: 0;
-
-    filter: blur(50px);
-
-    transition: .5s;
-
-}
-
-
-.category:hover {
-
-    transform: translateY(-9px);
-
-    border-color: rgba(105,232,255,.3);
-
-    background: var(--card2);
-
-}
-
-
-.category:hover::after {
-
-    opacity: .07;
-
-}
-
-
-.category-number {
-
-    color: #68717d;
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 10px;
-
-}
-
-
-.category h3 {
-
-    margin-top: 35px;
-
-    font-family: "Sora", sans-serif;
-
-    font-size: 28px;
-
-    font-weight: 600;
-
-    letter-spacing: -.04em;
-
-}
-
-
-.category p {
-
-    margin-top: 9px;
-
-    color: var(--muted);
-
-    font-size: 12.5px;
-
-}
-
-
-.category-link {
-
-    margin-top: 25px;
-
-    color: var(--accent);
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 9px;
-
-    letter-spacing: .1em;
-
-}
-
-
-/* =========================================================
-   FEATURED
-========================================================= */
-
-.featured {
-
-    display: grid;
-
-    grid-template-columns: 1.25fr 1fr;
-
-    gap: 15px;
-
-}
-
-
-.featured-card {
-
-    min-height: 340px;
-
-    padding: 35px;
-
-    border: 1px solid var(--line);
-
-    border-radius: var(--radius);
-
-    background: var(--card);
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-
-    position: relative;
-
-    overflow: hidden;
-
-    transition: .4s;
-
-}
-
-
-.featured-card:hover {
-
-    transform: translateY(-7px);
-
-    border-color: rgba(105,232,255,.3);
-
-}
-
-
-.featured-card.large {
-
-    background:
-
-        radial-gradient(
-            circle at 90% 10%,
-            rgba(105,232,255,.08),
-            transparent 30%
-        ),
-
-        var(--card);
-
-}
-
-
-.featured-label {
-
-    color: #6f7884;
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 9px;
-
-    letter-spacing: .14em;
-
-}
-
-
-.featured-card h3 {
-
-    margin-top: 15px;
-
-    font-family: "Sora", sans-serif;
-
-    font-size: 36px;
-
-    letter-spacing: -.05em;
-
-}
-
-
-.featured-card p {
-
-    margin-top: 10px;
-
-    color: var(--muted);
-
-    font-size: 12.5px;
-
-}
-
-
-/* =========================================================
-   PHOTO / VIDEO
-========================================================= */
-
-.media-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(2,1fr);
-
-    gap: 15px;
-
-}
-
-
-.media-card {
-
-    min-height: 360px;
-
-    border: 1px solid var(--line);
-
-    border-radius: var(--radius);
-
-    overflow: hidden;
-
-    position: relative;
-
-    background: var(--card);
-
-    transition: .45s;
-
-}
-
-
-.media-card:hover {
-
-    transform: translateY(-8px);
-
-    border-color: rgba(105,232,255,.35);
-
-}
-
-
-.media-visual {
-
-    position: absolute;
-
-    inset: 0;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(105,232,255,.1),
-            transparent 45%,
-            rgba(167,139,250,.08)
-        );
-
-}
-
-
-.media-visual::before {
-
-    content: "";
-
-    position: absolute;
-
-    width: 220px;
-    height: 220px;
-
-    border-radius: 50%;
-
-    top: 25%;
-    left: 35%;
-
-    background: rgba(255,255,255,.04);
-
-    filter: blur(45px);
-
-    transition: .5s;
-
-}
-
-
-.media-card:hover .media-visual::before {
-
-    transform: scale(1.5);
-
-}
-
-
-.media-content {
-
-    position: absolute;
-
-    inset: auto 0 0 0;
-
-    padding: 30px;
-
-    background:
-        linear-gradient(
-            transparent,
-            rgba(5,6,8,.95)
-        );
-
-}
-
-
-.media-number {
-
-    color: var(--accent);
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 9px;
-
-    letter-spacing: .1em;
-
-}
-
-
-.media-content h3 {
-
-    margin-top: 8px;
-
-    font-family: "Sora", sans-serif;
-
-    font-size: 30px;
-
-    letter-spacing: -.04em;
-
-}
-
-
-.media-content p {
-
-    margin-top: 7px;
-
-    color: #9ca5b2;
-
-    font-size: 12px;
-
-}
-
-
-/* =========================================================
-   MUSIC / NILAVE
-========================================================= */
-
-.music-card {
-
-    position: relative;
-
-    overflow: hidden;
-
-    padding: 50px;
-
-    border: 1px solid var(--line);
-
-    border-radius: 24px;
-
-    background:
-
-        radial-gradient(
-            circle at 80% 20%,
-            rgba(105,232,255,.08),
-            transparent 30%
-        ),
-
-        radial-gradient(
-            circle at 20% 80%,
-            rgba(167,139,250,.06),
-            transparent 30%
-        ),
-
-        var(--card);
-
-}
-
-
-.music-card::after {
-
-    content: "🌙";
-
-    position: absolute;
-
-    right: 7%;
-
-    top: 10%;
-
-    font-size: clamp(80px,12vw,150px);
-
-    opacity: .08;
-
-    animation: moonFloat 5s ease-in-out infinite;
-
-}
-
-
-@keyframes moonFloat {
-
-    0%,100% {
-        transform: translateY(0) rotate(-5deg);
-    }
-
-    50% {
-        transform: translateY(-15px) rotate(5deg);
-    }
-
-}
-
-
-.music-label {
-
-    color: var(--accent);
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 9px;
-
-    letter-spacing: .16em;
-
-}
-
-
-.music-card h3 {
-
-    margin-top: 15px;
-
-    font-family: "Sora", sans-serif;
-
-    font-size: clamp(60px,9vw,105px);
-
-    font-weight: 800;
-
-    letter-spacing: -.08em;
-
-    line-height: .9;
-
-}
-
-
-.music-card p {
-
-    max-width: 650px;
-
-    margin-top: 20px;
-
-    color: var(--muted);
-
-    font-size: 14px;
-
-}
-
-
-.music-actions {
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 10px;
-
-    margin-top: 30px;
-
-}
-
-
-/* =========================================================
-   SOCIALS
-========================================================= */
-
-.social-grid {
-
-    display: grid;
-
-    grid-template-columns: repeat(4,1fr);
-
-    gap: 12px;
-
-}
-
-
-.social {
-
-    padding: 25px;
-
-    border: 1px solid var(--line);
-
-    border-radius: 14px;
-
-    background: var(--card);
-
-    transition: .35s;
-
-}
-
-
-.social:hover {
-
-    transform: translateY(-7px) scale(1.01);
-
-    border-color: rgba(105,232,255,.35);
-
-    background: var(--card2);
-
-}
-
-
-.social strong {
-
-    display: block;
-
-    font-family: "Sora", sans-serif;
-
-    font-size: 17px;
-
-}
-
-
-.social span {
-
-    display: block;
-
-    margin-top: 4px;
-
-    color: #727c88;
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 9px;
-
-}
-
-
-/* =========================================================
-   CONTACT
-========================================================= */
-
-.contact {
-
-    text-align: center;
-
-    padding: 145px 0;
-
-}
-
-
-.contact .section-title {
-
-    margin-bottom: 15px;
-
-}
-
-
-.contact p {
-
-    max-width: 620px;
-
-    margin: auto;
-
-    color: var(--muted);
-
-    font-size: 14px;
-
-}
-
-
-.contact-buttons {
-
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 10px;
-
-    margin-top: 30px;
-
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer {
-
-    padding: 30px 0;
-
-    text-align: center;
-
-    color: #59616c;
-
-    font-family: "IBM Plex Mono", monospace;
-
-    font-size: 9px;
-
-    letter-spacing: .05em;
-
-}
-
-
-/* =========================================================
-   HERO LOAD ANIMATION
-========================================================= */
-
-.hero-animate {
-
-    opacity: 0;
-
-    transform: translateY(30px);
-
-    animation: heroIn .9s cubic-bezier(.2,.7,.2,1) forwards;
-
-}
-
-
-.hero-delay-1 {
-    animation-delay: .15s;
-}
-
-
-.hero-delay-2 {
-    animation-delay: .3s;
-}
-
-
-.hero-delay-3 {
-    animation-delay: .45s;
-}
-
-
-@keyframes heroIn {
-
-    to {
-
-        opacity: 1;
-
-        transform: translateY(0);
-
-    }
-
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media(max-width:850px) {
 
     .nav-links {
-        display: none;
+      display: flex;
+      gap: 1.8rem;
     }
 
-
-    .hero h1 {
-
-        font-size: 62px;
-
-        letter-spacing: -.065em;
-
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
     }
 
-
-    .about {
-
-        grid-template-columns: 1fr;
-
-        gap: 35px;
-
+    .nav-links a:hover {
+      color: var(--cyan);
     }
 
-
-    .categories {
-
-        grid-template-columns: 1fr;
-
+    .nav-links a.external-link {
+      color: var(--accent);
     }
 
-
-    .featured {
-
-        grid-template-columns: 1fr;
-
-    }
-
-
-    .media-grid {
-
-        grid-template-columns: 1fr;
-
-    }
-
-
-    .social-grid {
-
-        grid-template-columns: repeat(2,1fr);
-
-    }
-
-}
-
-
-@media(max-width:520px) {
-
-    .container {
-        width: 88%;
-    }
-
-
-    section {
-        padding: 80px 0;
-    }
-
-
+    /* Hero Section */
     .hero {
-
-        min-height: 90vh;
-
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 1.5rem 3rem;
     }
 
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--cyan);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
 
     .hero h1 {
-
-        font-size: 48px;
-
-        line-height: .92;
-
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+      line-height: 1.15;
+      max-width: 850px;
+      margin-bottom: 1.2rem;
     }
 
-
-    .hero-subtitle {
-
-        font-size: 17px;
-
+    .hero p {
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2.2rem;
     }
 
-
-    .hero-description {
-
-        font-size: 13px;
-
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
+    .pill-btn {
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #d1134a);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(255, 51, 102, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255, 51, 102, 0.55);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Common Sections */
+    section {
+      padding: 4.5rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
 
     .section-title {
-
-        font-size: 43px;
-
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 0.4rem;
     }
 
-
-    .category {
-
-        min-height: 245px;
-
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
     }
 
-
-    .featured-card {
-
-        min-height: 280px;
-
-        padding: 27px;
-
+    /* Videography Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
     }
 
-
-    .featured-card h3 {
-
-        font-size: 29px;
-
+    .video-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
-
-    .media-card {
-
-        min-height: 300px;
-
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
     }
 
-
-    .music-card {
-
-        padding: 30px;
-
+    .video-container {
+      width: 100%;
+      height: 230px;
+      background: #000;
     }
 
-
-    .music-card h3 {
-
-        font-size: 60px;
-
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-
-    .music-card::after {
-
-        font-size: 80px;
-
+    .video-meta {
+      padding: 1.2rem;
     }
 
-
-    .social-grid {
-
-        grid-template-columns: 1fr 1fr;
-
+    .video-meta h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
     }
 
-}
+    .video-meta span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
 
-</style>
+    /* Photography Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
 
+    .photo-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 280px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .photo-card.span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 640px) {
+      .photo-card.span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.85) 100%);
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-card:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .photo-overlay h4 {
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .photo-overlay span {
+      font-size: 0.8rem;
+      color: var(--cyan);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 2rem;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 8px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 2rem;
+      right: 2.5rem;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
-
-
 <body>
 
-
-<!-- CURSOR GLOW -->
-
-<div class="cursor-glow" id="cursorGlow"></div>
-
-
-<!-- =====================================================
-     NAVIGATION
-===================================================== -->
-
-<nav>
-
-<div class="nav-inner">
-
-<a href="#home" class="logo">
-
-Bhuvan<span>.</span>
-
-</a>
-
-
-<ul class="nav-links">
-
-<li>
-<a href="#about">About</a>
-</li>
-
-<li>
-<a href="#content">Content</a>
-</li>
-
-<li>
-<a href="#media">Media</a>
-</li>
-
-<li>
-<a href="#music">Music</a>
-</li>
-
-<li>
-<a href="#socials">Socials</a>
-</li>
-
-</ul>
-
-</div>
-
-</nav>
-
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-
-<header class="hero" id="home">
-
-<div class="hero-orb orb-one"></div>
-
-<div class="hero-orb orb-two"></div>
-
-
-<div class="container hero-content">
-
-
-<div class="creator-label hero-animate">
-
-CREATOR · AI · TECH · MUSIC
-
-</div>
-
-
-<h1 class="hero-animate hero-delay-1">
-
-BUILT.<br>
-
-CREATED.<br>
-
-<span class="gradient">SHARED.</span>
-
-</h1>
-
-
-<p class="hero-subtitle hero-animate hero-delay-2">
-
-Tech, AI, Stories & Everything I'm Curious About.
-
-</p>
-
-
-<p class="hero-description hero-animate hero-delay-2">
-
-I create content around artificial intelligence,
-technology, career growth, photography, videography,
-storytelling and original music.
-
-</p>
-
-
-<div class="hero-buttons hero-animate hero-delay-3">
-
-
-<a href="#content" class="btn btn-primary">
-
-Explore Content ↓
-
-</a>
-
-
-<a
-href="https://youtube.com/@lifeofbhuvan"
-target="_blank"
-rel="noopener noreferrer"
-class="btn">
-
-YouTube ↗
-
-</a>
-
-
-<a
-href="https://www.instagram.com/bhuvvnn"
-target="_blank"
-rel="noopener noreferrer"
-class="btn">
-
-Instagram ↗
-
-</a>
-
-
-</div>
-
-</div>
-
-</header>
-
-
-<!-- =====================================================
-     MARQUEE
-===================================================== -->
-
-<div class="marquee">
-
-<div class="marquee-track">
-
-<span>AI</span>
-<span>TECHNOLOGY</span>
-<span>CAREER</span>
-<span>CONTENT CREATION</span>
-<span>PHOTOGRAPHY</span>
-<span>VIDEOGRAPHY</span>
-<span>MUSIC</span>
-<span>STORYTELLING</span>
-
-<span>AI</span>
-<span>TECHNOLOGY</span>
-<span>CAREER</span>
-<span>CONTENT CREATION</span>
-<span>PHOTOGRAPHY</span>
-<span>VIDEOGRAPHY</span>
-<span>MUSIC</span>
-<span>STORYTELLING</span>
-
-</div>
-
-</div>
-
-
-<!-- =====================================================
-     ABOUT
-===================================================== -->
-
-<section id="about">
-
-<div class="container">
-
-
-<div class="section-label reveal">
-
-01 / ABOUT
-
-</div>
-
-
-<h2 class="section-title reveal">
-
-Beyond the screen.
-
-</h2>
-
-
-<div class="about">
-
-
-<div class="about-heading reveal">
-
-Creating things that
-people can learn from,
-enjoy and remember.
-
-</div>
-
-
-<div class="about-text reveal reveal-delay-1">
-
-<p>
-
-I'm Bhuvan PR — an engineer, learner and creator
-who enjoys exploring technology and turning ideas
-into meaningful content.
-
-</p>
-
-
-<p>
-
-My creative interests include AI tools, technology,
-career development, photography, videography,
-content creation and storytelling.
-
-</p>
-
-
-<p>
-
-I also create original music and experiment with
-different visual formats for YouTube, Instagram
-and digital platforms.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     CONTENT
-===================================================== -->
-
-<section id="content">
-
-<div class="container">
-
-
-<div class="section-label reveal">
-
-02 / CONTENT
-
-</div>
-
-
-<h2 class="section-title reveal">
-
-What I create.
-
-</h2>
-
-
-<div class="categories">
-
-
-<div class="category reveal">
-
-<div class="category-number">
-01 / AI + TECH
-</div>
-
-
-<div>
-
-<h3>AI & Technology</h3>
-
-<p>
-
-AI tools, AI video creation,
-technology experiments,
-tutorials and useful discoveries.
-
-</p>
-
-</div>
-
-
-<div class="category-link">
-EXPLORE →
-</div>
-
-</div>
-
-
-<div class="category reveal reveal-delay-1">
-
-<div class="category-number">
-02 / CAREER
-</div>
-
-
-<div>
-
-<h3>Career & Jobs</h3>
-
-<p>
-
-Job hunting, interviews,
-resume tips, placement preparation
-and career lessons.
-
-</p>
-
-</div>
-
-
-<div class="category-link">
-EXPLORE →
-</div>
-
-</div>
-
-
-<div class="category reveal reveal-delay-2">
-
-<div class="category-number">
-03 / CREATIVE
-</div>
-
-
-<div>
-
-<h3>Content Creation</h3>
-
-<p>
-
-Reels, YouTube videos,
-editing, storytelling and
-creative experiments.
-
-</p>
-
-</div>
-
-
-<div class="category-link">
-EXPLORE →
-</div>
-
-</div>
-
-
-<div class="category reveal reveal-delay-3">
-
-<div class="category-number">
-04 / VISUALS
-</div>
-
-
-<div>
-
-<h3>Photography</h3>
-
-<p>
-
-Capturing people, places,
-moments, details and visual
-stories through photography.
-
-</p>
-
-</div>
-
-
-<div class="category-link">
-EXPLORE →
-</div>
-
-</div>
-
-
-<div class="category reveal">
-
-<div class="category-number">
-05 / VIDEO
-</div>
-
-
-<div>
-
-<h3>Videography</h3>
-
-<p>
-
-Cinematic videos, short-form
-content, music visuals,
-storytelling and experiments.
-
-</p>
-
-</div>
-
-
-<div class="category-link">
-EXPLORE →
-</div>
-
-</div>
-
-
-<div class="category reveal reveal-delay-1">
-
-<div class="category-number">
-06 / MUSIC
-</div>
-
-
-<div>
-
-<h3>Original Music</h3>
-
-<p>
-
-Original songs, music projects,
-visual concepts and creative
-experiments.
-
-</p>
-
-</div>
-
-
-<div class="category-link">
-EXPLORE →
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     FEATURED
-===================================================== -->
-
-<section>
-
-<div class="container">
-
-
-<div class="section-label reveal">
-
-03 / FEATURED
-
-</div>
-
-
-<h2 class="section-title reveal">
-
-Things I'm building.
-
-</h2>
-
-
-<div class="featured">
-
-
-<div class="featured-card large reveal">
-
-
-<div class="featured-label">
-CREATOR PROJECT
-</div>
-
-
-<div>
-
-<h3>
-
-AI Content Experiments
-
-</h3>
-
-
-<p>
-
-Exploring AI tools for video generation,
-storytelling, visuals and social media content.
-
-</p>
-
-</div>
-
-
-<a href="#contact" class="btn">
-
-Collaborate ↗
-
-</a>
-
-</div>
-
-
-<div class="featured-card reveal reveal-delay-1">
-
-
-<div class="featured-label">
-CAREER CONTENT
-</div>
-
-
-<div>
-
-<h3>
-
-Placement Preparation
-
-</h3>
-
-
-<p>
-
-Sharing useful resources, preparation ideas
-and lessons from the job search journey.
-
-</p>
-
-</div>
-
-
-<a href="#contact" class="btn">
-
-Work With Me ↗
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     PHOTOGRAPHY + VIDEOGRAPHY
-===================================================== -->
-
-<section id="media">
-
-<div class="container">
-
-
-<div class="section-label reveal">
-
-04 / VISUAL STORYTELLING
-
-</div>
-
-
-<h2 class="section-title reveal">
-
-Frames & stories.
-
-</h2>
-
-
-<div class="media-grid">
-
-
-<div class="media-card reveal">
-
-<div class="media-visual"></div>
-
-
-<div class="media-content">
-
-<div class="media-number">
-01 / PHOTOGRAPHY
-</div>
-
-
-<h3>
-Photography
-</h3>
-
-
-<p>
-
-Moments, people, places and
-visual stories captured through my lens.
-
-</p>
-
-</div>
-
-</div>
-
-
-<div class="media-card reveal reveal-delay-1">
-
-<div class="media-visual"></div>
-
-
-<div class="media-content">
-
-<div class="media-number">
-02 / VIDEOGRAPHY
-</div>
-
-
-<h3>
-Videography
-</h3>
-
-
-<p>
-
-Short films, reels, music visuals,
-cinematic shots and storytelling.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     NILAVE MUSIC
-===================================================== -->
-
-<section id="music">
-
-<div class="container">
-
-
-<div class="section-label reveal">
-
-05 / ORIGINAL MUSIC
-
-</div>
-
-
-<h2 class="section-title reveal">
-
-A different side of me.
-
-</h2>
-
-
-<div class="music-card reveal">
-
-
-<div class="music-label">
-
-ORIGINAL SONG / 01
-
-</div>
-
-
-<h3>
-NILAVE
-</h3>
-
-
-<p>
-
-An original Tamil song created from the heart —
-combining emotion, storytelling, music and visual
-imagination.
-
-</p>
-
-
-<div class="music-actions">
-
-
-<a
-href="https://www.youtube.com/watch?v=zhGKXCMoQuc"
-target="_blank"
-rel="noopener noreferrer"
-class="btn btn-primary">
-
-▶ Watch NILAVE
-
-</a>
-
-
-<a
-href="https://youtube.com/@lifeofbhuvan"
-target="_blank"
-rel="noopener noreferrer"
-class="btn">
-
-More on YouTube ↗
-
-</a>
-
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     SOCIALS
-===================================================== -->
-
-<section id="socials">
-
-<div class="container">
-
-
-<div class="section-label reveal">
-
-06 / SOCIALS
-
-</div>
-
-
-<h2 class="section-title reveal">
-
-Find me online.
-
-</h2>
-
-
-<div class="social-grid">
-
-
-<a
-href="https://youtube.com/@lifeofbhuvan"
-target="_blank"
-rel="noopener noreferrer"
-class="social reveal">
-
-<strong>YouTube</strong>
-
-<span>@lifeofbhuvan ↗</span>
-
-</a>
-
-
-<a
-href="https://www.instagram.com/bhuvvnn"
-target="_blank"
-rel="noopener noreferrer"
-class="social reveal reveal-delay-1">
-
-<strong>Instagram</strong>
-
-<span>@bhuvvnn ↗</span>
-
-</a>
-
-
-<a
-href="https://github.com/4bhuvan"
-target="_blank"
-rel="noopener noreferrer"
-class="social reveal reveal-delay-2">
-
-<strong>GitHub</strong>
-
-<span>@4bhuvan ↗</span>
-
-</a>
-
-
-<a
-href="https://www.linkedin.com/in/bhuvanpr/"
-target="_blank"
-rel="noopener noreferrer"
-class="social reveal reveal-delay-3">
-
-<strong>LinkedIn</strong>
-
-<span>Professional Profile ↗</span>
-
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     CONTACT
-===================================================== -->
-
-<section id="contact" class="contact">
-
-<div class="container">
-
-
-<div class="section-label reveal">
-
-07 / COLLABORATE
-
-</div>
-
-
-<h2 class="section-title reveal">
-
-Let's create something.
-
-</h2>
-
-
-<p class="reveal">
-
-Interested in collaborations, AI content,
-technology projects, photography, videography,
-creative work or music?
-
-Let's connect.
-
-</p>
-
-
-<div class="contact-buttons reveal">
-
-
-<a
-href="mailto:bhuvanrajavel@gmail.com"
-class="btn btn-primary">
-
-Email Me
-
-</a>
-
-
-<a
-href="https://www.instagram.com/bhuvvnn"
-target="_blank"
-rel="noopener noreferrer"
-class="btn">
-
-Instagram ↗
-
-</a>
-
-
-<a
-href="https://youtube.com/@lifeofbhuvan"
-target="_blank"
-rel="noopener noreferrer"
-class="btn">
-
-YouTube ↗
-
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer>
-
-<div class="container">
-
-© 2026 Bhuvan PR · Creator Portfolio
-
-</div>
-
-</footer>
-
-
-<script>
-
-/* =========================================================
-   SCROLL REVEAL
-========================================================= */
-
-const revealElements =
-document.querySelectorAll(".reveal");
-
-
-const revealObserver =
-new IntersectionObserver(
-
-(entries) => {
-
-    entries.forEach((entry) => {
-
-        if (entry.isIntersecting) {
-
-            entry.target.classList.add("active");
-
-            revealObserver.unobserve(entry.target);
-
-        }
-
-    });
-
-},
-
-{
-    threshold: 0.12
-}
-
-);
-
-
-revealElements.forEach((element) => {
-
-    revealObserver.observe(element);
-
-});
-
-
-/* =========================================================
-   CURSOR GLOW
-========================================================= */
-
-const cursorGlow =
-document.getElementById("cursorGlow");
-
-
-document.addEventListener("mousemove", (event) => {
-
-    cursorGlow.style.left =
-        event.clientX + "px";
-
-    cursorGlow.style.top =
-        event.clientY + "px";
-
-});
-
-
-/* =========================================================
-   NAVBAR SCROLL EFFECT
-========================================================= */
-
-const nav =
-document.querySelector("nav");
-
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 50) {
-
-        nav.style.background =
-            "rgba(5,6,8,.9)";
-
-    } else {
-
-        nav.style.background =
-            "rgba(5,6,8,.72)";
-
+  <!-- Navigation -->
+  <nav>
+    <div class="brand">BHUVAN<span>.</span></div>
+    <div class="nav-links">
+      <a href="#films">Films</a>
+      <a href="#photography">Photography</a>
+      <a href="https://4bhuvan.github.io/bhuvanpr.github.io/" target="_blank" class="external-link">Engineering Portfolio ↗</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-badge">Visual Storytelling & Tech</div>
+    <h1>Frames, Perspectives & Motion</h1>
+    <p>Exploring nature, architectural composition, and cinematic storytelling.</p>
+    <div class="btn-group">
+      <a href="#photography" class="pill-btn btn-primary">Explore Gallery</a>
+      <a href="#films" class="pill-btn btn-outline">Watch Films</a>
+    </div>
+  </header>
+
+  <!-- Videography Section -->
+  <section id="films">
+    <div class="section-header">
+      <h2 class="section-title">Films & Reels</h2>
+      <p class="section-subtitle">Cinematic cuts, landscape captures, and motion storytelling.</p>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-container">
+          <video controls preload="metadata" poster="assets/photos/IMG_2371.jpg">
+            <source src="assets/videos/IMG_1271.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-meta">
+          <h3>Golden Hour Landscape</h3>
+          <span>Cinematic Sunset</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-container">
+          <video controls preload="metadata" poster="assets/photos/IMG_9381.jpg">
+            <source src="assets/videos/IMG_4076.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-meta">
+          <h3>Nocturnal Reflections</h3>
+          <span>Ocean & Moonlit Ambience</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-container">
+          <video controls preload="metadata">
+            <source src="assets/videos/IMG_6079.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-meta">
+          <h3>Coastal Textures</h3>
+          <span>Ocean B-Roll</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-container">
+          <video controls preload="metadata">
+            <source src="assets/videos/IMG_7006.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-meta">
+          <h3>Expansive Landscapes</h3>
+          <span>Nature Scenery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photography Section -->
+  <section id="photography">
+    <div class="section-header">
+      <h2 class="section-title">Photography</h2>
+      <p class="section-subtitle">Curated gallery of landscapes, architectural lines, wildlife, and natural light.</p>
+    </div>
+
+    <div class="photo-grid">
+      <!-- Wide Featured Shot -->
+      <div class="photo-card span-2" onclick="openLightbox(this)">
+        <img src="assets/photos/IMG_2371.jpg" alt="Sunset and mountain silhouette" loading="lazy">
+        <div class="photo-overlay">
+          <h4>Mountain Silhouette</h4>
+          <span>Landscape • Sunset</span>
+        </div>
+      </div>
+
+      <!-- Lake Reflection -->
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="assets/photos/IMG_9381.jpg" alt="Lake reflection and mountains" loading="lazy">
+        <div class="photo-overlay">
+          <h4>Lake Reflections</h4>
+          <span>Nature • Serenity</span>
+        </div>
+      </div>
+
+      <!-- Architectural Interior (From iPhone 12) -->
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="assets/photos/IMG_3074.jpg" alt="Interior architectural composition" loading="lazy">
+        <div class="photo-overlay">
+          <h4>Geometric Spaces</h4>
+          <span>Interior & Architecture</span>
+        </div>
+      </div>
+
+      <!-- Sky and Aerial Perspective (From iPhone 15) -->
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="assets/photos/IMG_9832.jpg" alt="Birds in open sky" loading="lazy">
+        <div class="photo-overlay">
+          <h4>Sky Flight</h4>
+          <span>Wildlife & Skies</span>
+        </div>
+      </div>
+
+      <!-- Nature and Foliage (From iPhone 12) -->
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="assets/photos/IMG_4656.jpg" alt="Foliage and wildlife" loading="lazy">
+        <div class="photo-overlay">
+          <h4>Foliage Macro</h4>
+          <span>Nature Details</span>
+        </div>
+      </div>
+
+      <!-- Animal Portraiture (From iPhone 15) -->
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="assets/photos/IMG_2064.jpg" alt="Feline portraiture" loading="lazy">
+        <div class="photo-overlay">
+          <h4>Quiet Moments</h4>
+          <span>Portraits</span>
+        </div>
+      </div>
+
+      <!-- Urban and City Views (From iPhone 15) -->
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="assets/photos/IMG_8382.jpg" alt="Cityscape perspective" loading="lazy">
+        <div class="photo-overlay">
+          <h4>Urban Perspective</h4>
+          <span>Cityscape</span>
+        </div>
+      </div>
+
+      <!-- Group Wildlife / Puppies -->
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="assets/photos/dg.jpg" alt="Puppies group shot" loading="lazy">
+        <div class="photo-overlay">
+          <h4>Canine Group</h4>
+          <span>Wildlife</span>
+        </div>
+      </div>
+
+      <!-- Night Architecture -->
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="assets/photos/IMG_3178.jpg" alt="Illuminated structure at night" loading="lazy">
+        <div class="photo-overlay">
+          <h4>Nocturnal Lights</h4>
+          <span>Architecture</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <img id="lightbox-img" src="" alt="Preview">
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Bhuvan PR • Visual Storyteller & Creator</p>
+  </footer>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function openLightbox(element) {
+      const img = element.querySelector('img');
+      lightboxImg.src = img.src;
+      lightbox.classList.add('active');
     }
 
-});
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+    }
 
-
-/* =========================================================
-   3D CARD TILT
-========================================================= */
-
-const cards =
-document.querySelectorAll(
-    ".category, .featured-card, .social"
-);
-
-
-cards.forEach((card) => {
-
-    card.addEventListener("mousemove", (event) => {
-
-        if (window.innerWidth < 850) return;
-
-        const rect =
-            card.getBoundingClientRect();
-
-        const x =
-            event.clientX - rect.left;
-
-        const y =
-            event.clientY - rect.top;
-
-        const centerX =
-            rect.width / 2;
-
-        const centerY =
-            rect.height / 2;
-
-        const rotateX =
-            ((y - centerY) / centerY) * -2;
-
-        const rotateY =
-            ((x - centerX) / centerX) * 2;
-
-        card.style.transform =
-            `perspective(900px)
-             rotateX(${rotateX}deg)
-             rotateY(${rotateY}deg)
-             translateY(-5px)`;
-
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
     });
-
-
-    card.addEventListener("mouseleave", () => {
-
-        card.style.transform = "";
-
-    });
-
-});
-
-
-/* =========================================================
-   ACTIVE NAVIGATION
-========================================================= */
-
-const sections =
-document.querySelectorAll("section[id]");
-
-const navLinks =
-document.querySelectorAll(".nav-links a");
-
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach((section) => {
-
-        const sectionTop =
-            section.offsetTop - 150;
-
-        if (window.scrollY >= sectionTop) {
-
-            current = section.getAttribute("id");
-
-        }
-
-    });
-
-
-    navLinks.forEach((link) => {
-
-        link.style.color = "";
-
-        if (
-            link.getAttribute("href") ===
-            "#" + current
-        ) {
-
-            link.style.color =
-                "var(--accent)";
-
-        }
-
-    });
-
-});
-
-
-/* =========================================================
-   DISABLE CURSOR EFFECT ON TOUCH
-========================================================= */
-
-if ("ontouchstart" in window) {
-
-    cursorGlow.style.display = "none";
-
-}
-
-</script>
-
-
+  </script>
 </body>
-
 </html>
